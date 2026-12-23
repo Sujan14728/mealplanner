@@ -7,12 +7,18 @@ import {
   UtensilsCrossed,
 } from 'lucide-react'
 
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import type { PanelId } from '@/types/workspace'
 
-export const TopBar = () => {
+type TopBarProps = {
+  activePanel: PanelId | null
+  onTogglePanel: (panel: PanelId) => void
+}
+
+export const TopBar = ({ activePanel, onTogglePanel }: TopBarProps) => {
   return (
     <header className="bg-background flex h-16 shrink-0 items-center justify-between gap-4 border-b px-4 lg:px-6">
-      {/* Left: brand */}
       <div className="flex items-center gap-2">
         <span className="bg-primary text-primary-foreground flex size-8 items-center justify-center rounded-lg">
           <UtensilsCrossed className="size-4" aria-hidden="true" />
@@ -20,7 +26,6 @@ export const TopBar = () => {
         <h1 className="text-xl font-semibold tracking-tight">Mise</h1>
       </div>
 
-      {/* Middle: week switcher */}
       <div className="flex items-center gap-2">
         <Button variant="outline" size="icon" className="size-10" aria-label="Previous week">
           <ChevronLeft />
@@ -36,18 +41,27 @@ export const TopBar = () => {
         </Button>
       </div>
 
-      {/* Right: workspace actions */}
       <div className="flex items-center gap-2">
-        <Button variant="outline" className="h-10 px-3" aria-label="Recipes">
+        <Button
+          variant={activePanel === 'recipes' ? 'secondary' : 'outline'}
+          aria-pressed={activePanel === 'recipes'}
+          aria-label="Recipes"
+          className="h-10 px-3"
+          onClick={() => onTogglePanel('recipes')}
+        >
           <BookOpen />
           <span className="hidden lg:inline">Recipes</span>
         </Button>
-        <Button variant="outline" className="h-10 px-3" aria-label="Shopping list">
+        <Button
+          variant={activePanel === 'shopping' ? 'secondary' : 'outline'}
+          aria-pressed={activePanel === 'shopping'}
+          aria-label="Shopping list"
+          className="h-10 px-3"
+          onClick={() => onTogglePanel('shopping')}
+        >
           <ListChecks />
           <span className="hidden lg:inline">Shopping list</span>
-          <span className="bg-primary text-primary-foreground rounded-full px-1.5 text-xs font-semibold tabular-nums">
-            57
-          </span>
+          <Badge className="tabular-nums">57</Badge>
         </Button>
         <Button className="h-10 px-3">
           <Plus />

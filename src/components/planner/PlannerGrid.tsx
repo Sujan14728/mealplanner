@@ -1,7 +1,6 @@
 import { PlannerSlot } from '@/components/planner/PlannerSlot'
 import { cn } from '@/lib/utils'
 
-// Temporary layout-only data. Real data comes in a later step.
 const DAYS = [
   { name: 'Mon', date: 21 },
   { name: 'Tue', date: 22 },
@@ -55,7 +54,6 @@ export const PlannerGrid = () => {
   return (
     <div className="-m-1 overflow-x-auto p-1">
       <div className="grid min-w-[56rem] grid-cols-[5rem_repeat(7,minmax(0,1fr))] gap-2">
-        {/* Header row: one empty corner cell, then the 7 days */}
         <div />
         {DAYS.map((day) => (
           <div
@@ -70,7 +68,6 @@ export const PlannerGrid = () => {
           </div>
         ))}
 
-        {/* One row per meal: a label cell, then 7 slots */}
         {MEALS.map((meal) => (
           <MealRow key={meal} meal={meal} />
         ))}
