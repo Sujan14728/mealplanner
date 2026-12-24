@@ -3,7 +3,6 @@ import { X } from 'lucide-react'
 
 import { PanelContent } from '@/components/layout/PanelContent'
 import { Button } from '@/components/ui/button'
-import { ScrollArea } from '@/components/ui/scroll-area'
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { PANEL_TITLES, type PanelId } from '@/types/workspace'
 
@@ -40,9 +39,9 @@ export const BottomSheet = ({ panel, onClose }: BottomSheetProps) => {
           </SheetClose>
         </SheetHeader>
 
-        <ScrollArea className="min-h-0 flex-1">
+        <div className="flex min-h-0 flex-1 flex-col">
           <PanelContent panel={lastPanel} />
-        </ScrollArea>
+        </div>
       </SheetContent>
     </Sheet>
   )

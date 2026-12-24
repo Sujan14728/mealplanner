@@ -3,7 +3,6 @@ import { X } from 'lucide-react'
 import { motion } from 'motion/react'
 
 import { Button } from '@/components/ui/button'
-import { ScrollArea } from '@/components/ui/scroll-area'
 
 const PANEL_WIDTH = 432
 
@@ -39,7 +38,7 @@ export const SidePanel = ({ title, onClose, children }: SidePanelProps) => {
           </Button>
         </div>
 
-        <ScrollArea className="min-h-0 flex-1">{children}</ScrollArea>
+        <div className="flex min-h-0 flex-1 flex-col">{children}</div>
       </div>
     </motion.aside>
   )
