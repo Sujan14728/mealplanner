@@ -84,7 +84,7 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 7. [x] Add-recipe form validation and saving
 8. [x] Persistence (localStorage)
 9. [x] Dark/light toggle, then final theme
-10. [ ] Accessibility pass
+10. [x] Accessibility pass
 11. [ ] README, GitHub, deploy
 
 ## Added during Step 3
@@ -92,10 +92,21 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 - [ ] Empty-week hint in the planner
 - [ ] Week switcher and "This week" button are still static
 - [ ] Warn when a recipe's meal type does not match the slot (currently allowed)
-- [ ] Test dragging by hand (mouse, touch device, keyboard) and fix what breaks
+- [~] Test dragging by hand (keyboard drag, escape and undo verified in a real browser; mouse drag and touch still to try by hand)
 - [ ] Mobile: recipes cannot be dragged out of the sheet (tap Add is the path)
 - [ ] Reject a new recipe whose title already exists
 - [ ] Custom recipes are hidden if the recipe load fails
 - [ ] Persistence: sync between browser tabs, a Reset / Clear week button
-- [ ] Look at both themes in the browser and fix anything off (slot colours, focus rings, dialogs)
-- [ ] Check the top bar at 360 px wide (brand, week, Undo, theme)
+- [x] Look at both themes in the browser (checked with screenshots)
+- [x] Check the top bar at 320 and 360 px wide (brand icon hides below 380 px)
+
+## Added during Step 10 (accessibility pass, all fixed)
+- [x] Focus returned to the page body after closing a dialog or panel: now returns to the button that opened it
+- [x] Page scrolled sideways at 320 px: fixed (WCAG reflow)
+- [x] Visible text not in the accessible name (day buttons, Shopping list button, planned slots): fixed
+- [x] Hover colour of primary buttons below 4.5:1 contrast: now darkens instead of fading
+- [x] Select boxes were 32 px tall: now 40 px
+- [x] Skip to planner link added
+- [x] "1 servings" now reads "1 serving"
+- [ ] Try the app with a real screen reader (NVDA / VoiceOver); automated checks cannot judge the spoken result
+- [ ] Mouse drag and touch drag still to try by hand

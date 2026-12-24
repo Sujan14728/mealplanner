@@ -35,3 +35,6 @@ export const formatQuantity = (quantity: number | null, unit: string | null) => 
 }
 
 export const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+
+export const formatServings = (servings: number) =>
+  `${servings} ${servings === 1 ? 'serving' : 'servings'}`

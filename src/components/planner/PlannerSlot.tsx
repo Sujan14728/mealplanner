@@ -13,7 +13,7 @@ import { usePlan } from '@/hooks/usePlan'
 import { useRecipeLookup } from '@/hooks/useRecipeLookup'
 import { useWorkspace } from '@/hooks/useWorkspace'
 import { dragSlotId, dropSlotId, type DragData, type DropData } from '@/lib/dnd'
-import { formatMinutes } from '@/lib/format'
+import { formatMinutes, formatServings } from '@/lib/format'
 import { MEAL_STYLES } from '@/lib/mealStyles'
 import { cn } from '@/lib/utils'
 import { describeSlot, type SlotKey } from '@/lib/week'
@@ -91,7 +91,7 @@ export const PlannerSlot = ({ slot }: { slot: SlotKey }) => {
   }
 
   const meta = recipe
-    ? `${formatMinutes(recipe.cookingTimeMinutes)} · ${recipe.servings} servings`
+    ? `${formatMinutes(recipe.cookingTimeMinutes)} · ${formatServings(recipe.servings)}`
     : 'Remove it or pick another'
 
   const content = (
@@ -107,7 +107,6 @@ export const PlannerSlot = ({ slot }: { slot: SlotKey }) => {
       <Button
         ref={setDropRef}
         variant="outline"
-        aria-label={isSource ? `Cancel moving ${title}` : `Swap with ${title} at ${label}`}
         className={cn(
           filledClasses,
           surface,
@@ -120,6 +119,9 @@ export const PlannerSlot = ({ slot }: { slot: SlotKey }) => {
         <span className="text-primary text-xs font-semibold">
           {isSource ? 'Moving…' : 'Swap here'}
         </span>
+        <span className="sr-only">
+          {isSource ? 'Press to cancel moving' : `Press to swap with the meal at ${label}`}
+        </span>
       </Button>
     )
   }
@@ -131,7 +133,6 @@ export const PlannerSlot = ({ slot }: { slot: SlotKey }) => {
         {...attributes}
         {...listeners}
         variant="outline"
-        aria-label={`${label}: ${title}`}
         className={cn(
           filledClasses,
           surface,
@@ -141,6 +142,7 @@ export const PlannerSlot = ({ slot }: { slot: SlotKey }) => {
         )}
       >
         {content}
+        <span className="sr-only">, {label}</span>
       </Button>
 
       <DropdownMenu>

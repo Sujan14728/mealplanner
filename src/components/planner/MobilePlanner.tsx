@@ -19,7 +19,6 @@ export const MobilePlanner = () => {
             key={d.name}
             variant={d.name === selectedDay ? 'default' : 'outline'}
             aria-pressed={d.name === selectedDay}
-            aria-label={`${d.fullName} ${d.date}`}
             className="h-16 flex-col gap-0.5 px-0"
             onClick={() => setSelectedDay(d.name)}
           >

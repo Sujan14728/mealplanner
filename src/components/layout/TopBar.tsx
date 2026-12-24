@@ -25,7 +25,7 @@ export const TopBar = () => {
   return (
     <header className="bg-background flex h-16 shrink-0 items-center justify-between gap-2 border-b px-3 sm:gap-4 sm:px-4 lg:px-6">
       <div className="flex items-center gap-2">
-        <span className="bg-primary text-primary-foreground flex size-8 items-center justify-center rounded-lg">
+        <span className="bg-primary text-primary-foreground hidden size-8 items-center justify-center rounded-lg min-[380px]:flex">
           <UtensilsCrossed className="size-4" aria-hidden="true" />
         </span>
         <h1 className="sr-only text-2xl font-bold tracking-tight sm:not-sr-only">Mise</h1>
@@ -53,7 +53,6 @@ export const TopBar = () => {
           <Button
             variant={activePanel === 'recipes' ? 'secondary' : 'outline'}
             aria-pressed={activePanel === 'recipes'}
-            aria-label="Recipes"
             className="h-10 px-3"
             onClick={() => onTogglePanel('recipes')}
           >
@@ -63,15 +62,17 @@ export const TopBar = () => {
           <Button
             variant={activePanel === 'shopping' ? 'secondary' : 'outline'}
             aria-pressed={activePanel === 'shopping'}
-            aria-label={
-              remainingCount > 0 ? `Shopping list, ${remainingCount} items left` : 'Shopping list'
-            }
             className="h-10 px-3"
             onClick={() => onTogglePanel('shopping')}
           >
             <ListChecks />
             Shopping list
-            {remainingCount > 0 && <Badge className="tabular-nums">{remainingCount}</Badge>}
+            {remainingCount > 0 && (
+              <Badge className="tabular-nums">
+                {remainingCount}
+                <span className="sr-only"> items left</span>
+              </Badge>
+            )}
           </Button>
           <Button className="h-10 px-3" onClick={onNewRecipe}>
             <Plus />

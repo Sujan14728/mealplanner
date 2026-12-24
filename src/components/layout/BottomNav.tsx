@@ -34,7 +34,10 @@ export const BottomNav = () => {
             <Icon className="size-5" />
             {label}
             {id === 'shopping' && remainingCount > 0 && (
-              <Badge className="absolute top-1 left-1/2 ml-2 tabular-nums">{remainingCount}</Badge>
+              <Badge className="absolute top-1 left-1/2 ml-2 tabular-nums">
+                {remainingCount}
+                <span className="sr-only"> items left</span>
+              </Badge>
             )}
           </Button>
         )

@@ -25,10 +25,20 @@ const App = () => {
     <MotionConfig reducedMotion="user">
       <PlannerDnd>
         <div className="bg-muted/40 flex h-dvh flex-col">
+          <a
+            href="#planner"
+            className="bg-primary text-primary-foreground sr-only z-50 rounded-lg px-4 py-2 text-sm font-medium focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
+          >
+            Skip to planner
+          </a>
           <TopBar />
 
           <div className="flex min-h-0 flex-1">
-            <main className="min-w-0 flex-1 overflow-auto p-4 lg:p-6">
+            <main
+              id="planner"
+              tabIndex={-1}
+              className="min-w-0 flex-1 overflow-auto p-4 outline-none lg:p-6"
+            >
               <MoveBanner />
               {isDesktop ? (
                 <>

@@ -16,7 +16,7 @@ import { dragRecipeId, type DragData } from '@/lib/dnd'
 import { cn } from '@/lib/utils'
 import { useAddToPlan } from '@/hooks/useAddToPlan'
 import { usePlan } from '@/hooks/usePlan'
-import { capitalize, formatMinutes } from '@/lib/format'
+import { capitalize, formatMinutes, formatServings } from '@/lib/format'
 import { describeSlot } from '@/lib/week'
 import type { Recipe } from '@/schemas/recipe'
 
@@ -69,7 +69,7 @@ export const RecipeCard = ({ recipe, onSelect }: RecipeCardProps) => {
             {formatMinutes(recipe.cookingTimeMinutes)}
           </span>
           <span>{capitalize(recipe.difficulty)}</span>
-          <span>{recipe.servings} servings</span>
+          <span>{formatServings(recipe.servings)}</span>
         </div>
 
         <div className="flex flex-wrap gap-1.5">
