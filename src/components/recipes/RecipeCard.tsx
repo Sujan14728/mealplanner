@@ -10,7 +10,10 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
+import { useAddToPlan } from '@/hooks/useAddToPlan'
+import { usePlan } from '@/hooks/usePlan'
 import { capitalize, formatMinutes } from '@/lib/format'
+import { describeSlot } from '@/lib/week'
 import type { Recipe } from '@/schemas/recipe'
 
 type RecipeCardProps = {
@@ -19,6 +22,9 @@ type RecipeCardProps = {
 }
 
 export const RecipeCard = ({ recipe, onSelect }: RecipeCardProps) => {
+  const addToPlan = useAddToPlan()
+  const { targetSlot } = usePlan()
+
   return (
     <Card>
       <CardHeader>
@@ -35,7 +41,11 @@ export const RecipeCard = ({ recipe, onSelect }: RecipeCardProps) => {
           <CardDescription className="line-clamp-2">{recipe.description}</CardDescription>
         )}
         <CardAction>
-          <Button className="h-10 px-4" aria-label={`Add ${recipe.title}`}>
+          <Button
+            className="h-10 px-4"
+            aria-label={`Add ${recipe.title} to ${describeSlot(targetSlot)}`}
+            onClick={() => addToPlan(recipe.id)}
+          >
             Add
           </Button>
         </CardAction>

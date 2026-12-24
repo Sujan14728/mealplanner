@@ -3,15 +3,11 @@ import { X } from 'lucide-react'
 import { NewRecipeForm } from '@/components/recipes/NewRecipeForm'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { useWorkspace } from '@/hooks/useWorkspace'
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 
-type NewRecipeDialogProps = {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  isDesktop: boolean
-}
-
-export const NewRecipeDialog = ({ open, onOpenChange, isDesktop }: NewRecipeDialogProps) => {
+export const NewRecipeDialog = () => {
+  const { newRecipeOpen: open, setNewRecipeOpen: onOpenChange, isDesktop } = useWorkspace()
   const form = <NewRecipeForm onCancel={() => onOpenChange(false)} />
 
   if (isDesktop) {

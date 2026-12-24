@@ -4,15 +4,12 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
+import { SlotSelect } from '@/components/planner/SlotSelect'
+import { useAddToPlan } from '@/hooks/useAddToPlan'
+import { usePlan } from '@/hooks/usePlan'
 import { capitalize, formatMinutes, formatQuantity } from '@/lib/format'
+import { describeSlot } from '@/lib/week'
 import type { Recipe } from '@/schemas/recipe'
 
 type RecipeDetailsProps = {
@@ -21,6 +18,9 @@ type RecipeDetailsProps = {
 }
 
 export const RecipeDetails = ({ recipe, onBack }: RecipeDetailsProps) => {
+  const addToPlan = useAddToPlan()
+  const { targetSlot } = usePlan()
+
   return (
     <>
       <div className="border-b p-2">
@@ -89,19 +89,13 @@ export const RecipeDetails = ({ recipe, onBack }: RecipeDetailsProps) => {
         <div className="flex items-end gap-3">
           <div className="flex-1 space-y-1.5">
             <Label htmlFor="slot-select">Slot</Label>
-            <Select defaultValue="wed-dinner">
-              <SelectTrigger id="slot-select" className="h-10 w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="wed-dinner">Wed 23 · Dinner</SelectItem>
-                <SelectItem value="thu-lunch">Thu 24 · Lunch</SelectItem>
-              </SelectContent>
-            </Select>
+            <SlotSelect id="slot-select" />
           </div>
         </div>
 
-        <Button className="h-12 w-full text-base">Add to Wed 23 · Dinner</Button>
+        <Button className="h-12 w-full text-base" onClick={() => addToPlan(recipe.id)}>
+          Add to {describeSlot(targetSlot)}
+        </Button>
       </div>
     </>
   )

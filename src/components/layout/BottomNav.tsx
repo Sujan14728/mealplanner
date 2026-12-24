@@ -2,12 +2,8 @@ import { BookOpen, CalendarDays, ListChecks, type LucideIcon } from 'lucide-reac
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { useWorkspace } from '@/hooks/useWorkspace'
 import type { PanelId } from '@/types/workspace'
-
-type BottomNavProps = {
-  activePanel: PanelId | null
-  onSelect: (panel: PanelId | null) => void
-}
 
 const ITEMS: { id: PanelId | null; label: string; icon: LucideIcon }[] = [
   { id: null, label: 'Plan', icon: CalendarDays },
@@ -15,7 +11,9 @@ const ITEMS: { id: PanelId | null; label: string; icon: LucideIcon }[] = [
   { id: 'shopping', label: 'List', icon: ListChecks },
 ]
 
-export const BottomNav = ({ activePanel, onSelect }: BottomNavProps) => {
+export const BottomNav = () => {
+  const { panel: activePanel, setPanel: onSelect } = useWorkspace()
+
   return (
     <nav
       aria-label="Workspace"

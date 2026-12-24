@@ -4,9 +4,8 @@ import type { PanelId } from '@/types/workspace'
 
 type PanelContentProps = {
   panel: PanelId
-  onNewRecipe: () => void
 }
 
-export const PanelContent = ({ panel, onNewRecipe }: PanelContentProps) => {
-  return panel === 'recipes' ? <RecipesPanel onNewRecipe={onNewRecipe} /> : <ShoppingPanel />
+export const PanelContent = ({ panel }: PanelContentProps) => {
+  return panel === 'recipes' ? <RecipesPanel /> : <ShoppingPanel />
 }

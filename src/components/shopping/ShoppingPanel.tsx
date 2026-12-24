@@ -6,10 +6,12 @@ import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { FAKE_SHOPPING } from '@/data/fakeShopping'
+import { usePlan } from '@/hooks/usePlan'
 
 const ALL_ITEMS = FAKE_SHOPPING.flatMap((group) => group.items)
 
 export const ShoppingPanel = () => {
+  const { plannedCount } = usePlan()
   const [checked, setChecked] = useState(
     () => new Set(ALL_ITEMS.filter((item) => item.checked).map((item) => item.id)),
   )
@@ -37,7 +39,7 @@ export const ShoppingPanel = () => {
         <div>
           <h3 className="text-xl font-semibold">{ALL_ITEMS.length} items</h3>
           <p className="text-muted-foreground text-sm">
-            From 17 planned meals, 21 – 27 Dec. Same ingredients are combined.
+            From {plannedCount} planned meals, 21 – 27 Dec. Same ingredients are combined.
           </p>
         </div>
 

@@ -16,13 +16,13 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 
 ### Weekly meal plan
 
-- [~] 7 days x breakfast, lunch, dinner
-- [ ] Add recipe
-- [ ] Remove recipe
-- [ ] Move recipe
+- [x] 7 days x breakfast, lunch, dinner
+- [x] Add recipe
+- [x] Remove recipe
+- [x] Move recipe (tap: pick Move, then a slot; swaps if occupied)
 - [ ] Drag and drop
 - [ ] Keyboard alternative
-- [~] Tap alternative (mobile)
+- [x] Tap alternative
 
 ### Shopping list
 
@@ -68,16 +68,16 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 - [ ] Final theme (palette, fonts, meal colours, both modes)
 - [ ] Safe-area inset on mobile
 - [ ] Replace hard-coded values (57 badge, 17 planned meals)
-- [ ] Lift state so the mobile "Adding to Wed - Dinner" banner works
+- [x] Lift state so the mobile "Adding to" banner works
 - [x] Controlled filters and search
 - [ ] Keep recipe selection and checked items when the panel closes
-- [ ] Stop prop-drilling `onNewRecipe`
+- [x] Stop prop-drilling `onNewRecipe` (WorkspaceContext)
 
 ## Order of work
 
 1. [x] Data layer: zod schemas, async load, null handling, remove servings stepper
 2. [x] Recipes list logic: search, filters, sort, states
-3. [ ] Plan state: add, remove, move (tap and select first)
+3. [x] Plan state: add, remove, move (tap and select first)
 4. [ ] Undo
 5. [ ] Drag and drop (pointer, touch, keyboard)
 6. [ ] Shopping list logic
@@ -86,3 +86,9 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 9. [ ] Dark/light toggle, then final theme
 10. [ ] Accessibility pass
 11. [ ] README, GitHub, deploy
+
+## Added during Step 3
+- [ ] Open recipe details from a planner slot
+- [ ] Empty-week hint in the planner
+- [ ] Week switcher and "This week" button are still static
+- [ ] Warn when a recipe's meal type does not match the slot (currently allowed)

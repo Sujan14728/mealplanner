@@ -1,14 +1,14 @@
-import { useState } from 'react'
-
 import { PlannerSlot } from '@/components/planner/PlannerSlot'
 import { Button } from '@/components/ui/button'
-import { DAYS, FAKE_PLAN, MEALS, TODAY } from '@/data/fakePlan'
+import { usePlan } from '@/hooks/usePlan'
+import { capitalize } from '@/lib/format'
+import { DAYS, MEALS, slotKey } from '@/lib/week'
 
 export const MobilePlanner = () => {
-  const [selected, setSelected] = useState(TODAY)
+  const { plan, selectedDay, setSelectedDay } = usePlan()
 
-  const day = DAYS.find((d) => d.name === selected) ?? DAYS[0]
-  const plannedCount = MEALS.filter((meal) => FAKE_PLAN[`${day.name}-${meal}`]).length
+  const day = DAYS.find((d) => d.name === selectedDay) ?? DAYS[0]
+  const plannedCount = MEALS.filter((meal) => plan[slotKey(day.name, meal)]).length
 
   return (
     <div className="space-y-4">
@@ -16,11 +16,11 @@ export const MobilePlanner = () => {
         {DAYS.map((d) => (
           <Button
             key={d.name}
-            variant={d.name === selected ? 'default' : 'outline'}
-            aria-pressed={d.name === selected}
+            variant={d.name === selectedDay ? 'default' : 'outline'}
+            aria-pressed={d.name === selectedDay}
             aria-label={`${d.fullName} ${d.date}`}
             className="h-16 flex-col gap-0.5 px-0"
-            onClick={() => setSelected(d.name)}
+            onClick={() => setSelectedDay(d.name)}
           >
             <span className="text-xs">{d.name}</span>
             <span className="text-base font-bold tabular-nums">{d.date}</span>
@@ -37,23 +37,12 @@ export const MobilePlanner = () => {
         </span>
       </div>
 
-      {MEALS.map((meal) => {
-        const entry = FAKE_PLAN[`${day.name}-${meal}`]
-        return (
-          <section key={meal} className="space-y-1.5">
-            <h3 className="text-muted-foreground text-sm font-semibold">{meal}</h3>
-            <PlannerSlot
-              title={entry?.title}
-              meta={entry?.meta}
-              ariaLabel={
-                entry
-                  ? `${day.fullName} ${meal}: ${entry.title}`
-                  : `Add ${meal.toLowerCase()} on ${day.fullName}`
-              }
-            />
-          </section>
-        )
-      })}
+      {MEALS.map((meal) => (
+        <section key={meal} className="space-y-1.5">
+          <h3 className="text-muted-foreground text-sm font-semibold">{capitalize(meal)}</h3>
+          <PlannerSlot slot={slotKey(day.name, meal)} />
+        </section>
+      ))}
     </div>
   )
 }

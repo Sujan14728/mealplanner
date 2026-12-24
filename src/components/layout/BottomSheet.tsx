@@ -4,15 +4,11 @@ import { X } from 'lucide-react'
 import { PanelContent } from '@/components/layout/PanelContent'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import { useWorkspace } from '@/hooks/useWorkspace'
 import { PANEL_TITLES, type PanelId } from '@/types/workspace'
 
-type BottomSheetProps = {
-  panel: PanelId | null
-  onClose: () => void
-  onNewRecipe: () => void
-}
-
-export const BottomSheet = ({ panel, onClose, onNewRecipe }: BottomSheetProps) => {
+export const BottomSheet = () => {
+  const { panel, closePanel: onClose } = useWorkspace()
   const [lastPanel, setLastPanel] = useState<PanelId>('recipes')
   if (panel && panel !== lastPanel) setLastPanel(panel)
 
@@ -41,7 +37,7 @@ export const BottomSheet = ({ panel, onClose, onNewRecipe }: BottomSheetProps) =
         </SheetHeader>
 
         <div className="flex min-h-0 flex-1 flex-col">
-          <PanelContent panel={lastPanel} onNewRecipe={onNewRecipe} />
+          <PanelContent panel={lastPanel} />
         </div>
       </SheetContent>
     </Sheet>

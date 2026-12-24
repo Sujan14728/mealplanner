@@ -9,15 +9,15 @@ import {
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import type { PanelId } from '@/types/workspace'
+import { useWorkspace } from '@/hooks/useWorkspace'
 
-type TopBarProps = {
-  activePanel: PanelId | null
-  onTogglePanel: (panel: PanelId) => void
-  onNewRecipe: () => void
-}
+export const TopBar = () => {
+  const {
+    panel: activePanel,
+    togglePanel: onTogglePanel,
+    openNewRecipe: onNewRecipe,
+  } = useWorkspace()
 
-export const TopBar = ({ activePanel, onTogglePanel, onNewRecipe }: TopBarProps) => {
   return (
     <header className="bg-background flex h-16 shrink-0 items-center justify-between gap-4 border-b px-4 lg:px-6">
       <div className="flex items-center gap-2">

@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { AnimatePresence, MotionConfig } from 'motion/react'
 
 import { BottomNav } from '@/components/layout/BottomNav'
@@ -6,36 +5,35 @@ import { BottomSheet } from '@/components/layout/BottomSheet'
 import { PanelContent } from '@/components/layout/PanelContent'
 import { SidePanel } from '@/components/layout/SidePanel'
 import { TopBar } from '@/components/layout/TopBar'
-import { NewRecipeDialog } from '@/components/recipes/NewRecipeDialog'
 import { MobilePlanner } from '@/components/planner/MobilePlanner'
+import { MoveBanner } from '@/components/planner/MoveBanner'
 import { PlannerGrid } from '@/components/planner/PlannerGrid'
-import { useMediaQuery } from '@/hooks/useMediaQuery'
-import { PANEL_TITLES, type PanelId } from '@/types/workspace'
+import { NewRecipeDialog } from '@/components/recipes/NewRecipeDialog'
+import { usePlan } from '@/hooks/usePlan'
+import { useWorkspace } from '@/hooks/useWorkspace'
+import { ALL_SLOTS } from '@/lib/week'
+import { PANEL_TITLES } from '@/types/workspace'
 
 const App = () => {
-  const [panel, setPanel] = useState<PanelId | null>(null)
-  const [newRecipeOpen, setNewRecipeOpen] = useState(false)
-  const isDesktop = useMediaQuery('(min-width: 1024px)')
-
-  const togglePanel = (next: PanelId) => {
-    setPanel((current) => (current === next ? null : next))
-  }
-
-  const openNewRecipe = () => {
-    if (!isDesktop) setPanel(null)
-    setNewRecipeOpen(true)
-  }
+  const { panel, isDesktop, closePanel } = useWorkspace()
+  const { plannedCount } = usePlan()
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="bg-muted/40 flex h-dvh flex-col">
-        <TopBar activePanel={panel} onTogglePanel={togglePanel} onNewRecipe={openNewRecipe} />
+        <TopBar />
 
         <div className="flex min-h-0 flex-1">
           <main className="min-w-0 flex-1 overflow-auto p-4 lg:p-6">
+            <MoveBanner />
             {isDesktop ? (
               <>
-                <h2 className="mb-4 text-2xl font-semibold tracking-tight">This week’s plan</h2>
+                <div className="mb-4 flex items-baseline justify-between">
+                  <h2 className="text-2xl font-semibold tracking-tight">This week’s plan</h2>
+                  <p className="text-muted-foreground text-sm">
+                    {plannedCount} of {ALL_SLOTS.length} meals planned
+                  </p>
+                </div>
                 <PlannerGrid />
               </>
             ) : (
@@ -46,8 +44,8 @@ const App = () => {
           {isDesktop && (
             <AnimatePresence initial={false}>
               {panel && (
-                <SidePanel title={PANEL_TITLES[panel]} onClose={() => setPanel(null)}>
-                  <PanelContent panel={panel} onNewRecipe={openNewRecipe} />
+                <SidePanel title={PANEL_TITLES[panel]} onClose={closePanel}>
+                  <PanelContent panel={panel} />
                 </SidePanel>
               )}
             </AnimatePresence>
@@ -56,16 +54,12 @@ const App = () => {
 
         {!isDesktop && (
           <>
-            <BottomNav activePanel={panel} onSelect={setPanel} />
-            <BottomSheet panel={panel} onClose={() => setPanel(null)} onNewRecipe={openNewRecipe} />
+            <BottomNav />
+            <BottomSheet />
           </>
         )}
 
-        <NewRecipeDialog
-          open={newRecipeOpen}
-          onOpenChange={setNewRecipeOpen}
-          isDesktop={isDesktop}
-        />
+        <NewRecipeDialog />
       </div>
     </MotionConfig>
   )

@@ -10,10 +10,13 @@ import { Button } from '@/components/ui/button'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { Input } from '@/components/ui/input'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import { SlotSelect } from '@/components/planner/SlotSelect'
 import { useRecipesContext } from '@/hooks/useRecipesContext'
+import { useWorkspace } from '@/hooks/useWorkspace'
 import { DEFAULT_QUERY, hasActiveFilters, queryRecipes, type RecipeQuery } from '@/lib/recipeQuery'
 
-export const RecipesPanel = ({ onNewRecipe }: { onNewRecipe: () => void }) => {
+export const RecipesPanel = () => {
+  const { openNewRecipe: onNewRecipe } = useWorkspace()
   const recipesState = useRecipesContext()
   const [query, setQuery] = useState<RecipeQuery>(DEFAULT_QUERY)
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -93,11 +96,9 @@ export const RecipesPanel = ({ onNewRecipe }: { onNewRecipe: () => void }) => {
   return (
     <>
       <div className="space-y-3 border-b p-4">
-        <div className="bg-muted flex items-center justify-between gap-2 rounded-lg py-1 pr-1 pl-3 text-sm font-medium">
-          <span>Adding to Wed 23 · Dinner</span>
-          <Button variant="ghost" size="sm" className="h-8">
-            Change slot
-          </Button>
+        <div className="bg-muted flex items-center gap-3 rounded-lg py-1 pr-1 pl-3 text-sm font-medium">
+          <span className="shrink-0">Adding to</span>
+          <SlotSelect className="bg-background h-9" />
         </div>
 
         <div className="flex gap-2">

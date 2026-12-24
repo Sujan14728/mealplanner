@@ -1,26 +1,16 @@
 import { PlannerSlot } from '@/components/planner/PlannerSlot'
-import { DAYS, FAKE_PLAN, MEALS, TODAY } from '@/data/fakePlan'
+import { capitalize } from '@/lib/format'
 import { cn } from '@/lib/utils'
+import { DAYS, MEALS, slotKey, TODAY } from '@/lib/week'
+import type { MealType } from '@/schemas/recipe'
 
-const MealRow = ({ meal }: { meal: string }) => {
+const MealRow = ({ meal }: { meal: MealType }) => {
   return (
     <>
-      <div className="text-muted-foreground pt-2.5 text-sm font-semibold">{meal}</div>
-      {DAYS.map((day) => {
-        const entry = FAKE_PLAN[`${day.name}-${meal}`]
-        return (
-          <PlannerSlot
-            key={day.name}
-            title={entry?.title}
-            meta={entry?.meta}
-            ariaLabel={
-              entry
-                ? `${day.name} ${meal}: ${entry.title}`
-                : `Add ${meal.toLowerCase()} on ${day.name}`
-            }
-          />
-        )
-      })}
+      <div className="text-muted-foreground pt-2.5 text-sm font-semibold">{capitalize(meal)}</div>
+      {DAYS.map((day) => (
+        <PlannerSlot key={day.name} slot={slotKey(day.name, meal)} />
+      ))}
     </>
   )
 }
