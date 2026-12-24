@@ -30,7 +30,7 @@ export const TopBar = ({ activePanel, onTogglePanel }: TopBarProps) => {
         <Button variant="outline" size="icon" className="size-10" aria-label="Previous week">
           <ChevronLeft />
         </Button>
-        <span className="min-w-36 text-center text-sm font-medium tabular-nums">
+        <span className="min-w-32 text-center text-sm font-medium tabular-nums">
           21 – 27 Dec 2026
         </span>
         <Button variant="outline" size="icon" className="size-10" aria-label="Next week">
@@ -41,7 +41,7 @@ export const TopBar = ({ activePanel, onTogglePanel }: TopBarProps) => {
         </Button>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="hidden items-center gap-2 lg:flex">
         <Button
           variant={activePanel === 'recipes' ? 'secondary' : 'outline'}
           aria-pressed={activePanel === 'recipes'}
@@ -50,7 +50,7 @@ export const TopBar = ({ activePanel, onTogglePanel }: TopBarProps) => {
           onClick={() => onTogglePanel('recipes')}
         >
           <BookOpen />
-          <span className="hidden lg:inline">Recipes</span>
+          Recipes
         </Button>
         <Button
           variant={activePanel === 'shopping' ? 'secondary' : 'outline'}
@@ -60,12 +60,12 @@ export const TopBar = ({ activePanel, onTogglePanel }: TopBarProps) => {
           onClick={() => onTogglePanel('shopping')}
         >
           <ListChecks />
-          <span className="hidden lg:inline">Shopping list</span>
+          Shopping list
           <Badge className="tabular-nums">57</Badge>
         </Button>
         <Button className="h-10 px-3">
           <Plus />
-          <span className="hidden lg:inline">New recipe</span>
+          New recipe
         </Button>
       </div>
     </header>
