@@ -16,6 +16,8 @@ export type PlanContextValue = {
   startMove: (slot: SlotKey) => void
   cancelMove: () => void
   dropOn: (slot: SlotKey) => void
+  undoLabel: string | null
+  undo: () => void
 }
 
 export const PlanContext = createContext<PlanContextValue | null>(null)

@@ -8,6 +8,7 @@ import { TopBar } from '@/components/layout/TopBar'
 import { MobilePlanner } from '@/components/planner/MobilePlanner'
 import { MoveBanner } from '@/components/planner/MoveBanner'
 import { PlannerGrid } from '@/components/planner/PlannerGrid'
+import { Toaster } from '@/components/ui/sonner'
 import { NewRecipeDialog } from '@/components/recipes/NewRecipeDialog'
 import { usePlan } from '@/hooks/usePlan'
 import { useWorkspace } from '@/hooks/useWorkspace'
@@ -60,6 +61,11 @@ const App = () => {
         )}
 
         <NewRecipeDialog />
+        <Toaster
+          position="bottom-center"
+          offset={isDesktop ? 24 : 88}
+          mobileOffset={isDesktop ? 24 : 88}
+        />
       </div>
     </MotionConfig>
   )

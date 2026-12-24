@@ -7,6 +7,7 @@ import {
   UtensilsCrossed,
 } from 'lucide-react'
 
+import { UndoButton } from '@/components/layout/UndoButton'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useWorkspace } from '@/hooks/useWorkspace'
@@ -24,7 +25,7 @@ export const TopBar = () => {
         <span className="bg-primary text-primary-foreground flex size-8 items-center justify-center rounded-lg">
           <UtensilsCrossed className="size-4" aria-hidden="true" />
         </span>
-        <h1 className="text-xl font-semibold tracking-tight">Mise</h1>
+        <h1 className="sr-only text-xl font-semibold tracking-tight sm:not-sr-only">Mise</h1>
       </div>
 
       <div className="flex items-center gap-2">
@@ -42,32 +43,35 @@ export const TopBar = () => {
         </Button>
       </div>
 
-      <div className="hidden items-center gap-2 lg:flex">
-        <Button
-          variant={activePanel === 'recipes' ? 'secondary' : 'outline'}
-          aria-pressed={activePanel === 'recipes'}
-          aria-label="Recipes"
-          className="h-10 px-3"
-          onClick={() => onTogglePanel('recipes')}
-        >
-          <BookOpen />
-          Recipes
-        </Button>
-        <Button
-          variant={activePanel === 'shopping' ? 'secondary' : 'outline'}
-          aria-pressed={activePanel === 'shopping'}
-          aria-label="Shopping list"
-          className="h-10 px-3"
-          onClick={() => onTogglePanel('shopping')}
-        >
-          <ListChecks />
-          Shopping list
-          <Badge className="tabular-nums">57</Badge>
-        </Button>
-        <Button className="h-10 px-3" onClick={onNewRecipe}>
-          <Plus />
-          New recipe
-        </Button>
+      <div className="flex items-center gap-2">
+        <UndoButton />
+        <div className="hidden items-center gap-2 lg:flex">
+          <Button
+            variant={activePanel === 'recipes' ? 'secondary' : 'outline'}
+            aria-pressed={activePanel === 'recipes'}
+            aria-label="Recipes"
+            className="h-10 px-3"
+            onClick={() => onTogglePanel('recipes')}
+          >
+            <BookOpen />
+            Recipes
+          </Button>
+          <Button
+            variant={activePanel === 'shopping' ? 'secondary' : 'outline'}
+            aria-pressed={activePanel === 'shopping'}
+            aria-label="Shopping list"
+            className="h-10 px-3"
+            onClick={() => onTogglePanel('shopping')}
+          >
+            <ListChecks />
+            Shopping list
+            <Badge className="tabular-nums">57</Badge>
+          </Button>
+          <Button className="h-10 px-3" onClick={onNewRecipe}>
+            <Plus />
+            New recipe
+          </Button>
+        </div>
       </div>
     </header>
   )

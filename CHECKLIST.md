@@ -41,7 +41,7 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 
 ### Undo
 
-- [ ] Undo plan changes (button + toast)
+- [x] Undo plan changes (button, Ctrl+Z, toast action; no redo)
 
 ### States and responsiveness
 
@@ -78,7 +78,7 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 1. [x] Data layer: zod schemas, async load, null handling, remove servings stepper
 2. [x] Recipes list logic: search, filters, sort, states
 3. [x] Plan state: add, remove, move (tap and select first)
-4. [ ] Undo
+4. [x] Undo
 5. [ ] Drag and drop (pointer, touch, keyboard)
 6. [ ] Shopping list logic
 7. [ ] Add-recipe form validation and saving

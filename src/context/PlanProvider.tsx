@@ -1,16 +1,65 @@
-import { useCallback, useReducer, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useReducer, useState, type ReactNode } from 'react'
+import { toast } from 'sonner'
 
 import { PlanContext } from '@/context/planContext'
-import { countPlanned, firstEmptySlot, planReducer } from '@/lib/planReducer'
-import { ALL_SLOTS, dayOf, TODAY, type DayName, type SlotKey } from '@/lib/week'
+import { useRecipeLookup } from '@/hooks/useRecipeLookup'
+import {
+  countPlanned,
+  firstEmptySlot,
+  historyReducer,
+  INITIAL_HISTORY,
+  type PlanAction,
+} from '@/lib/planReducer'
+import { ALL_SLOTS, dayOf, describeSlot, TODAY, type DayName, type SlotKey } from '@/lib/week'
+
+const isTyping = (target: EventTarget | null) =>
+  target instanceof HTMLElement &&
+  (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
 
 export const PlanProvider = ({ children }: { children: ReactNode }) => {
-  const [plan, dispatch] = useReducer(planReducer, {})
+  const [history, dispatch] = useReducer(historyReducer, INITIAL_HISTORY)
   const [chosenSlot, setChosenSlot] = useState<SlotKey | null>(null)
   const [selectedDay, setSelectedDay] = useState<DayName>(TODAY)
   const [movingFrom, setMovingFrom] = useState<SlotKey | null>(null)
+  const lookup = useRecipeLookup()
+
+  const plan = history.present
+  const lastEntry = history.past.at(-1)
+  const undoLabel = lastEntry?.label ?? null
+
+  const titleAt = (slot: SlotKey) => {
+    const id = plan[slot]
+    return (id && lookup(id)?.title) || 'Recipe'
+  }
 
   const targetSlot = chosenSlot ?? firstEmptySlot(plan, selectedDay) ?? ALL_SLOTS[0].key
+
+  const runUndo = useCallback((label: string) => {
+    dispatch({ type: 'undo' })
+    toast.dismiss()
+    toast(`Undid: ${label}`)
+  }, [])
+
+  const undo = useCallback(() => {
+    if (lastEntry) runUndo(lastEntry.label)
+  }, [lastEntry, runUndo])
+
+  const apply = (action: PlanAction, label: string) => {
+    dispatch({ type: 'apply', action, label })
+    toast.dismiss()
+    toast(label, { action: { label: 'Undo', onClick: () => runUndo(label) } })
+  }
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const isUndoKey = event.key.toLowerCase() === 'z' && (event.ctrlKey || event.metaKey)
+      if (!isUndoKey || event.shiftKey || isTyping(event.target)) return
+      event.preventDefault()
+      undo()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [undo])
 
   const chooseTarget = (slot: SlotKey) => {
     setChosenSlot(slot)
@@ -18,20 +67,29 @@ export const PlanProvider = ({ children }: { children: ReactNode }) => {
   }
 
   const placeRecipe = (recipeId: string) => {
-    dispatch({ type: 'place', slot: targetSlot, recipeId })
+    const title = lookup(recipeId)?.title ?? 'Recipe'
+    const label = plan[targetSlot]
+      ? `Replaced ${titleAt(targetSlot)} with ${title}`
+      : `Added ${title} to ${describeSlot(targetSlot)}`
+    apply({ type: 'place', slot: targetSlot, recipeId }, label)
     setChosenSlot(null)
     setSelectedDay(dayOf(targetSlot))
   }
 
-  const removeRecipe = (slot: SlotKey) => dispatch({ type: 'remove', slot })
+  const removeRecipe = (slot: SlotKey) => {
+    apply({ type: 'remove', slot }, `Removed ${titleAt(slot)} from ${describeSlot(slot)}`)
+  }
 
   const startMove = (slot: SlotKey) => setMovingFrom(slot)
 
   const cancelMove = useCallback(() => setMovingFrom(null), [])
 
   const dropOn = (slot: SlotKey) => {
-    if (movingFrom) {
-      dispatch({ type: 'move', from: movingFrom, to: slot })
+    if (movingFrom && movingFrom !== slot) {
+      const label = plan[slot]
+        ? `Swapped ${titleAt(movingFrom)} and ${titleAt(slot)}`
+        : `Moved ${titleAt(movingFrom)} to ${describeSlot(slot)}`
+      apply({ type: 'move', from: movingFrom, to: slot }, label)
       setSelectedDay(dayOf(slot))
     }
     setMovingFrom(null)
@@ -52,6 +110,8 @@ export const PlanProvider = ({ children }: { children: ReactNode }) => {
         startMove,
         cancelMove,
         dropOn,
+        undoLabel,
+        undo,
       }}
     >
       {children}
