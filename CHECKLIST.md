@@ -6,11 +6,11 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 
 ### Recipe list
 
-- [~] Search by name
-- [~] Filter by diet
-- [~] Filter by cooking time
-- [ ] Sort recipes
-- [~] Load `recipes.json` like an API (loader + hook built, not wired to the UI yet)
+- [x] Search by name (also matches ingredients)
+- [x] Filter by diet
+- [x] Filter by cooking time
+- [x] Sort recipes
+- [x] Load `recipes.json` like an API
 - [~] Handle missing data (null description, time, quantity)
 - [ ] Very long title (r28)
 
@@ -45,9 +45,9 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 
 ### States and responsiveness
 
-- [ ] Loading state
-- [ ] Empty states
-- [ ] Error state with retry
+- [x] Loading state (recipes)
+- [~] Empty states (recipes done; plan and shopping list left)
+- [x] Error state with retry (recipes)
 - [x] Desktop layout
 - [x] Mobile layout
 
@@ -69,14 +69,14 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 - [ ] Safe-area inset on mobile
 - [ ] Replace hard-coded values (57 badge, 17 planned meals)
 - [ ] Lift state so the mobile "Adding to Wed - Dinner" banner works
-- [ ] Controlled filters and search
+- [x] Controlled filters and search
 - [ ] Keep recipe selection and checked items when the panel closes
 - [ ] Stop prop-drilling `onNewRecipe`
 
 ## Order of work
 
 1. [x] Data layer: zod schemas, async load, null handling, remove servings stepper
-2. [ ] Recipes list logic: search, filters, sort, states
+2. [x] Recipes list logic: search, filters, sort, states
 3. [ ] Plan state: add, remove, move (tap and select first)
 4. [ ] Undo
 5. [ ] Drag and drop (pointer, touch, keyboard)

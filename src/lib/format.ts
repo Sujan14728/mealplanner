@@ -33,3 +33,5 @@ export const formatQuantity = (quantity: number | null, unit: string | null) => 
   const label = quantity > 1 ? countable[1] : countable[0]
   return label ? `${formatNumber(quantity)} ${label}` : formatNumber(quantity)
 }
+
+export const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)

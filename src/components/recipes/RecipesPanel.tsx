@@ -1,21 +1,94 @@
 import { useState } from 'react'
-import { Plus, Search } from 'lucide-react'
+import { CircleAlert, Plus, Search, SearchX } from 'lucide-react'
 
 import { RecipeCard } from '@/components/recipes/RecipeCard'
 import { RecipeDetails } from '@/components/recipes/RecipeDetails'
 import { RecipeFilters } from '@/components/recipes/RecipeFilters'
+import { RecipeListSkeleton } from '@/components/recipes/RecipeListSkeleton'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { Input } from '@/components/ui/input'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { FAKE_RECIPES } from '@/data/fakeRecipes'
+import { useRecipesContext } from '@/hooks/useRecipesContext'
+import { DEFAULT_QUERY, hasActiveFilters, queryRecipes, type RecipeQuery } from '@/lib/recipeQuery'
 
 export const RecipesPanel = ({ onNewRecipe }: { onNewRecipe: () => void }) => {
+  const recipesState = useRecipesContext()
+  const [query, setQuery] = useState<RecipeQuery>(DEFAULT_QUERY)
   const [selectedId, setSelectedId] = useState<string | null>(null)
-  const selected = FAKE_RECIPES.find((recipe) => recipe.id === selectedId)
+
+  const updateQuery = (changes: Partial<RecipeQuery>) =>
+    setQuery((current) => ({ ...current, ...changes }))
+
+  const allRecipes = recipesState.status === 'success' ? recipesState.recipes : []
+  const selected = allRecipes.find((recipe) => recipe.id === selectedId)
 
   if (selected) {
     return <RecipeDetails recipe={selected} onBack={() => setSelectedId(null)} />
   }
+
+  const results = queryRecipes(allRecipes, query)
+  const filtersActive = hasActiveFilters(query)
+
+  const renderList = () => {
+    if (recipesState.status === 'loading') return <RecipeListSkeleton />
+
+    if (recipesState.status === 'error') {
+      return (
+        <Alert variant="destructive">
+          <CircleAlert />
+          <AlertTitle>Recipes could not be loaded</AlertTitle>
+          <AlertDescription>
+            <p>{recipesState.message}</p>
+            <Button variant="outline" size="sm" className="mt-2" onClick={recipesState.retry}>
+              Try again
+            </Button>
+          </AlertDescription>
+        </Alert>
+      )
+    }
+
+    if (allRecipes.length === 0) {
+      return (
+        <Empty className="border">
+          <EmptyHeader>
+            <EmptyTitle>No recipes yet</EmptyTitle>
+            <EmptyDescription>Add your first recipe with the New recipe button.</EmptyDescription>
+          </EmptyHeader>
+        </Empty>
+      )
+    }
+
+    if (results.length === 0) {
+      return (
+        <Empty className="border">
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <SearchX />
+            </EmptyMedia>
+            <EmptyTitle>No recipes match</EmptyTitle>
+            <EmptyDescription>Try a different search or remove some filters.</EmptyDescription>
+          </EmptyHeader>
+          <Button variant="outline" onClick={() => setQuery(DEFAULT_QUERY)}>
+            Clear filters
+          </Button>
+        </Empty>
+      )
+    }
+
+    return (
+      <ul className="space-y-3">
+        {results.map((recipe) => (
+          <li key={recipe.id}>
+            <RecipeCard recipe={recipe} onSelect={() => setSelectedId(recipe.id)} />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  const isReady = recipesState.status === 'success'
 
   return (
     <>
@@ -38,6 +111,9 @@ export const RecipesPanel = ({ onNewRecipe }: { onNewRecipe: () => void }) => {
               placeholder="Search by name or ingredient"
               aria-label="Search recipes"
               className="h-10 pl-9"
+              value={query.search}
+              disabled={!isReady}
+              onChange={(event) => updateQuery({ search: event.target.value })}
             />
           </div>
           <Button variant="outline" className="h-10 lg:hidden" onClick={onNewRecipe}>
@@ -49,24 +125,30 @@ export const RecipesPanel = ({ onNewRecipe }: { onNewRecipe: () => void }) => {
 
       <ScrollArea className="min-h-0 flex-1">
         <div className="space-y-4 p-4">
-          <RecipeFilters />
+          {isReady && (
+            <>
+              <RecipeFilters query={query} onChange={updateQuery} />
 
-          <div className="flex items-center justify-between text-sm">
-            <p className="text-muted-foreground">
-              <strong className="text-foreground">12 recipes</strong> match dinner + vegetarian
-            </p>
-            <Button variant="ghost" size="sm">
-              Clear filters
-            </Button>
-          </div>
+              <div className="flex items-center justify-between text-sm">
+                <p className="text-muted-foreground" aria-live="polite">
+                  <strong className="text-foreground">
+                    {results.length} {results.length === 1 ? 'recipe' : 'recipes'}
+                  </strong>
+                  {filtersActive && ` of ${allRecipes.length}`}
+                </p>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  disabled={!filtersActive}
+                  onClick={() => setQuery(DEFAULT_QUERY)}
+                >
+                  Clear filters
+                </Button>
+              </div>
+            </>
+          )}
 
-          <ul className="space-y-3">
-            {FAKE_RECIPES.map((recipe) => (
-              <li key={recipe.id}>
-                <RecipeCard recipe={recipe} onSelect={() => setSelectedId(recipe.id)} />
-              </li>
-            ))}
-          </ul>
+          {renderList()}
         </div>
       </ScrollArea>
     </>

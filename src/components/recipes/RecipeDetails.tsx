@@ -12,11 +12,11 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
-import type { FakeRecipe } from '@/data/fakeRecipes'
-import { formatMinutes, formatQuantity } from '@/lib/format'
+import { capitalize, formatMinutes, formatQuantity } from '@/lib/format'
+import type { Recipe } from '@/schemas/recipe'
 
 type RecipeDetailsProps = {
-  recipe: FakeRecipe
+  recipe: Recipe
   onBack: () => void
 }
 
@@ -38,7 +38,7 @@ export const RecipeDetails = ({ recipe, onBack }: RecipeDetailsProps) => {
             <div className="flex flex-wrap gap-1.5">
               {recipe.diet.map((tag) => (
                 <Badge key={tag} variant="secondary">
-                  {tag}
+                  {capitalize(tag)}
                 </Badge>
               ))}
             </div>
@@ -53,7 +53,7 @@ export const RecipeDetails = ({ recipe, onBack }: RecipeDetailsProps) => {
             </div>
             <div className="bg-muted rounded-lg p-3">
               <dt className="text-muted-foreground text-xs font-medium">Difficulty</dt>
-              <dd className="font-semibold">{recipe.difficulty}</dd>
+              <dd className="font-semibold">{capitalize(recipe.difficulty)}</dd>
             </div>
             <div className="bg-muted rounded-lg p-3">
               <dt className="text-muted-foreground text-xs font-medium">Servings</dt>
@@ -70,7 +70,7 @@ export const RecipeDetails = ({ recipe, onBack }: RecipeDetailsProps) => {
             </div>
             <ul>
               {recipe.ingredients.map((ingredient, index) => (
-                <li key={ingredient.name}>
+                <li key={`${ingredient.name}-${index}`}>
                   {index > 0 && <Separator />}
                   <div className="flex items-center justify-between gap-3 py-2.5 text-sm">
                     <span className="font-medium">{ingredient.name}</span>
