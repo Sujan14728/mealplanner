@@ -36,6 +36,7 @@ export const RecipeDetails = ({ recipe, onBack }: RecipeDetailsProps) => {
             <h3 className="text-2xl leading-tight font-semibold tracking-tight">{recipe.title}</h3>
             {recipe.description && <p className="text-muted-foreground">{recipe.description}</p>}
             <div className="flex flex-wrap gap-1.5">
+              {recipe.id.startsWith('custom-') && <Badge>Yours</Badge>}
               {recipe.diet.map((tag) => (
                 <Badge key={tag} variant="secondary">
                   {capitalize(tag)}

@@ -5,6 +5,16 @@ export const DIETS = ['vegetarian', 'vegan', 'dairy-free', 'gluten-free'] as con
 export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const
 export const UNITS = ['g', 'kg', 'ml', 'l', 'tsp', 'tbsp', 'piece', 'slice', 'clove'] as const
 
+export const CATEGORIES = [
+  'Vegetables',
+  'Fruit',
+  'Dairy & eggs',
+  'Meat & fish',
+  'Pantry',
+  'Spices',
+  'Bakery',
+] as const
+
 export const mealTypeSchema = z.enum(MEAL_TYPES)
 export const dietSchema = z.enum(DIETS)
 export const difficultySchema = z.enum(DIFFICULTIES)

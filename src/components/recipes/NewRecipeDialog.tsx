@@ -8,7 +8,7 @@ import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle } from '@/comp
 
 export const NewRecipeDialog = () => {
   const { newRecipeOpen: open, setNewRecipeOpen: onOpenChange, isDesktop } = useWorkspace()
-  const form = <NewRecipeForm onCancel={() => onOpenChange(false)} />
+  const form = <NewRecipeForm onClose={() => onOpenChange(false)} />
 
   if (isDesktop) {
     return (

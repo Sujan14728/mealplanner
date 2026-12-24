@@ -36,8 +36,8 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 
 - [x] Form (dialog on desktop, sheet on mobile)
 - [x] Add and remove ingredient rows
-- [ ] Validation with clear messages
-- [ ] Save and show in the recipe list
+- [x] Validation with clear messages
+- [x] Save and show in the recipe list (marked "Yours"; lost on reload until Step 8)
 
 ### Undo
 
@@ -81,7 +81,7 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 4. [x] Undo
 5. [x] Drag and drop (pointer, touch, keyboard)
 6. [x] Shopping list logic
-7. [ ] Add-recipe form validation and saving
+7. [x] Add-recipe form validation and saving
 8. [ ] Persistence (localStorage)
 9. [ ] Dark/light toggle, then final theme
 10. [ ] Accessibility pass
@@ -94,3 +94,5 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 - [ ] Warn when a recipe's meal type does not match the slot (currently allowed)
 - [ ] Test dragging by hand (mouse, touch device, keyboard) and fix what breaks
 - [ ] Mobile: recipes cannot be dragged out of the sheet (tap Add is the path)
+- [ ] Reject a new recipe whose title already exists
+- [ ] Custom recipes are hidden if the recipe load fails
