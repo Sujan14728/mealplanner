@@ -1,0 +1,88 @@
+# Checklist
+
+Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
+
+## Assignment requirements
+
+### Recipe list
+
+- [~] Search by name
+- [~] Filter by diet
+- [~] Filter by cooking time
+- [ ] Sort recipes
+- [~] Load `recipes.json` like an API (loader + hook built, not wired to the UI yet)
+- [~] Handle missing data (null description, time, quantity)
+- [ ] Very long title (r28)
+
+### Weekly meal plan
+
+- [~] 7 days x breakfast, lunch, dinner
+- [ ] Add recipe
+- [ ] Remove recipe
+- [ ] Move recipe
+- [ ] Drag and drop
+- [ ] Keyboard alternative
+- [~] Tap alternative (mobile)
+
+### Shopping list
+
+- [ ] Auto-update when the plan changes
+- [ ] Combine identical ingredients
+- [ ] g/kg and ml/l conversion (plus tsp/tbsp and to-taste rules)
+- [~] Checkboxes, progress, hide checked
+- [~] Copy list
+
+### Add a recipe
+
+- [x] Form (dialog on desktop, sheet on mobile)
+- [x] Add and remove ingredient rows
+- [ ] Validation with clear messages
+- [ ] Save and show in the recipe list
+
+### Undo
+
+- [ ] Undo plan changes (button + toast)
+
+### States and responsiveness
+
+- [ ] Loading state
+- [ ] Empty states
+- [ ] Error state with retry
+- [x] Desktop layout
+- [x] Mobile layout
+
+### Submission
+
+- [ ] Public live link
+- [ ] Repository on GitHub
+- [ ] README (design decisions, incomplete features, future improvements)
+
+## Open issues
+
+- [x] Remove the servings stepper (brief says no scaling)
+- [ ] Decide on shadcn vs "no pre-styled UI kits" (plan: keep, restyle, explain in README)
+
+## Leftovers from the old plan
+
+- [ ] Dark/light mode toggle
+- [ ] Final theme (palette, fonts, meal colours, both modes)
+- [ ] Safe-area inset on mobile
+- [ ] Replace hard-coded values (57 badge, 17 planned meals)
+- [ ] Lift state so the mobile "Adding to Wed - Dinner" banner works
+- [ ] Controlled filters and search
+- [ ] Keep recipe selection and checked items when the panel closes
+- [ ] Stop prop-drilling `onNewRecipe`
+
+## Order of work
+
+1. [x] Data layer: zod schemas, async load, null handling, remove servings stepper
+2. [ ] Recipes list logic: search, filters, sort, states
+3. [ ] Plan state: add, remove, move (tap and select first)
+4. [ ] Undo
+5. [ ] Drag and drop (pointer, touch, keyboard)
+6. [ ] Shopping list logic
+7. [ ] Add-recipe form validation and saving
+8. [ ] Persistence (localStorage)
+9. [ ] Dark/light toggle, then final theme
+10. [ ] Accessibility pass
+11. [ ] README, GitHub, deploy

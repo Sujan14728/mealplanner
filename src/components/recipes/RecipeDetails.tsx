@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { ChevronLeft, Minus, Plus } from 'lucide-react'
+import { ChevronLeft } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -22,8 +21,6 @@ type RecipeDetailsProps = {
 }
 
 export const RecipeDetails = ({ recipe, onBack }: RecipeDetailsProps) => {
-  const [servings, setServings] = useState(recipe.servings)
-
   return (
     <>
       <div className="border-b p-2">
@@ -101,42 +98,6 @@ export const RecipeDetails = ({ recipe, onBack }: RecipeDetailsProps) => {
                 <SelectItem value="thu-lunch">Thu 24 · Lunch</SelectItem>
               </SelectContent>
             </Select>
-          </div>
-
-          <div className="space-y-1.5">
-            <span className="text-sm leading-none font-medium">Servings</span>
-            <div
-              role="group"
-              aria-label="Servings"
-              className="flex h-10 items-center rounded-lg border"
-            >
-              <Button
-                variant="ghost"
-                size="icon"
-                className="size-10"
-                aria-label="Fewer servings"
-                disabled={servings <= 1}
-                onClick={() => setServings((n) => n - 1)}
-              >
-                <Minus />
-              </Button>
-              <span
-                className="w-8 text-center text-sm font-semibold tabular-nums"
-                aria-live="polite"
-              >
-                {servings}
-              </span>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="size-10"
-                aria-label="More servings"
-                disabled={servings >= 12}
-                onClick={() => setServings((n) => n + 1)}
-              >
-                <Plus />
-              </Button>
-            </div>
           </div>
         </div>
 
