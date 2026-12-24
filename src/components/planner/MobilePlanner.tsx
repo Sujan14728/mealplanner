@@ -1,8 +1,8 @@
 import { RemoveZone } from '@/components/planner/RemoveZone'
+import { MealLabel } from '@/components/planner/MealLabel'
 import { PlannerSlot } from '@/components/planner/PlannerSlot'
 import { Button } from '@/components/ui/button'
 import { usePlan } from '@/hooks/usePlan'
-import { capitalize } from '@/lib/format'
 import { DAYS, MEALS, slotKey } from '@/lib/week'
 
 export const MobilePlanner = () => {
@@ -42,7 +42,9 @@ export const MobilePlanner = () => {
 
       {MEALS.map((meal) => (
         <section key={meal} className="space-y-1.5">
-          <h3 className="text-muted-foreground text-sm font-semibold">{capitalize(meal)}</h3>
+          <h3>
+            <MealLabel meal={meal} />
+          </h3>
           <PlannerSlot slot={slotKey(day.name, meal)} />
         </section>
       ))}

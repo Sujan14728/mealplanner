@@ -19,7 +19,7 @@ export const BottomNav = () => {
   return (
     <nav
       aria-label="Workspace"
-      className="bg-background grid shrink-0 grid-cols-3 gap-2 border-t p-2"
+      className="bg-background grid shrink-0 grid-cols-3 gap-2 border-t p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]"
     >
       {ITEMS.map(({ id, label, icon: Icon }) => {
         const active = activePanel === id

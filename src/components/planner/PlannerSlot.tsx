@@ -14,14 +14,16 @@ import { useRecipeLookup } from '@/hooks/useRecipeLookup'
 import { useWorkspace } from '@/hooks/useWorkspace'
 import { dragSlotId, dropSlotId, type DragData, type DropData } from '@/lib/dnd'
 import { formatMinutes } from '@/lib/format'
+import { MEAL_STYLES } from '@/lib/mealStyles'
 import { cn } from '@/lib/utils'
 import { describeSlot, type SlotKey } from '@/lib/week'
+import type { MealType } from '@/schemas/recipe'
 
 const emptyClasses =
   'text-muted-foreground hover:border-ring h-auto min-h-24 w-full flex-col rounded-xl border-2 border-dashed bg-transparent'
 
 const filledClasses =
-  'bg-card text-card-foreground h-auto min-h-24 w-full flex-col items-stretch justify-between gap-2 rounded-xl p-2.5 text-left whitespace-normal shadow-xs hover:shadow-md'
+  'text-card-foreground dark:border-border h-auto min-h-24 w-full flex-col items-stretch justify-between gap-2 rounded-xl p-2.5 text-left whitespace-normal shadow-xs hover:shadow-md'
 
 const overClasses = 'border-primary bg-primary/10 ring-primary/30 ring-2'
 
@@ -42,6 +44,7 @@ export const PlannerSlot = ({ slot }: { slot: SlotKey }) => {
   const recipeId = plan[slot]
   const recipe = recipeId ? lookup(recipeId) : undefined
   const label = describeSlot(slot)
+  const surface = MEAL_STYLES[slot.split('-')[1] as MealType].surface
   const title = recipe?.title ?? 'Recipe unavailable'
   const isMoving = movingFrom !== null
   const isTarget = panel === 'recipes' && slot === targetSlot && !isMoving
@@ -105,7 +108,12 @@ export const PlannerSlot = ({ slot }: { slot: SlotKey }) => {
         ref={setDropRef}
         variant="outline"
         aria-label={isSource ? `Cancel moving ${title}` : `Swap with ${title} at ${label}`}
-        className={cn(filledClasses, 'border-primary', isSource && 'ring-primary/30 ring-2')}
+        className={cn(
+          filledClasses,
+          surface,
+          'border-primary',
+          isSource && 'ring-primary/30 ring-2',
+        )}
         onClick={isSource ? cancelMove : () => dropOn(slot)}
       >
         {content}
@@ -126,6 +134,7 @@ export const PlannerSlot = ({ slot }: { slot: SlotKey }) => {
         aria-label={`${label}: ${title}`}
         className={cn(
           filledClasses,
+          surface,
           isTarget && 'border-primary ring-primary/30 ring-2',
           isOver && !isDragging && overClasses,
           isDragging && 'opacity-40',

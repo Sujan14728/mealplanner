@@ -1,5 +1,5 @@
+import { MealLabel } from '@/components/planner/MealLabel'
 import { PlannerSlot } from '@/components/planner/PlannerSlot'
-import { capitalize } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { DAYS, MEALS, slotKey, TODAY } from '@/lib/week'
 import type { MealType } from '@/schemas/recipe'
@@ -7,7 +7,9 @@ import type { MealType } from '@/schemas/recipe'
 const MealRow = ({ meal }: { meal: MealType }) => {
   return (
     <>
-      <div className="text-muted-foreground pt-2.5 text-sm font-semibold">{capitalize(meal)}</div>
+      <div className="pt-2">
+        <MealLabel meal={meal} />
+      </div>
       {DAYS.map((day) => (
         <PlannerSlot key={day.name} slot={slotKey(day.name, meal)} />
       ))}
@@ -18,7 +20,7 @@ const MealRow = ({ meal }: { meal: MealType }) => {
 export const PlannerGrid = () => {
   return (
     <div className="-m-1 overflow-x-auto p-1">
-      <div className="grid min-w-[56rem] grid-cols-[5rem_repeat(7,minmax(0,1fr))] gap-2">
+      <div className="grid min-w-[58.5rem] grid-cols-[6.5rem_repeat(7,minmax(0,1fr))] gap-2">
         <div />
         {DAYS.map((day) => (
           <div

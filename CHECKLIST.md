@@ -64,9 +64,9 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 
 ## Leftovers from the old plan
 
-- [ ] Dark/light mode toggle
-- [ ] Final theme (palette, fonts, meal colours, both modes)
-- [ ] Safe-area inset on mobile
+- [x] Dark/light mode toggle (light, dark, system; saved by next-themes)
+- [x] Final theme (own palette, Bricolage Grotesque + Figtree, meal colours, both modes; contrast checked by script, not yet by eye)
+- [x] Safe-area inset on mobile (bottom nav)
 - [x] Replace hard-coded values (57 badge, 17 planned meals)
 - [x] Lift state so the mobile "Adding to" banner works
 - [x] Controlled filters and search
@@ -83,7 +83,7 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 6. [x] Shopping list logic
 7. [x] Add-recipe form validation and saving
 8. [x] Persistence (localStorage)
-9. [ ] Dark/light toggle, then final theme
+9. [x] Dark/light toggle, then final theme
 10. [ ] Accessibility pass
 11. [ ] README, GitHub, deploy
 
@@ -97,3 +97,5 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 - [ ] Reject a new recipe whose title already exists
 - [ ] Custom recipes are hidden if the recipe load fails
 - [ ] Persistence: sync between browser tabs, a Reset / Clear week button
+- [ ] Look at both themes in the browser and fix anything off (slot colours, focus rings, dialogs)
+- [ ] Check the top bar at 360 px wide (brand, week, Undo, theme)

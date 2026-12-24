@@ -7,6 +7,7 @@ import {
   UtensilsCrossed,
 } from 'lucide-react'
 
+import { ThemeToggle } from '@/components/layout/ThemeToggle'
 import { UndoButton } from '@/components/layout/UndoButton'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -22,19 +23,19 @@ export const TopBar = () => {
   } = useWorkspace()
 
   return (
-    <header className="bg-background flex h-16 shrink-0 items-center justify-between gap-4 border-b px-4 lg:px-6">
+    <header className="bg-background flex h-16 shrink-0 items-center justify-between gap-2 border-b px-3 sm:gap-4 sm:px-4 lg:px-6">
       <div className="flex items-center gap-2">
         <span className="bg-primary text-primary-foreground flex size-8 items-center justify-center rounded-lg">
           <UtensilsCrossed className="size-4" aria-hidden="true" />
         </span>
-        <h1 className="sr-only text-xl font-semibold tracking-tight sm:not-sr-only">Mise</h1>
+        <h1 className="sr-only text-2xl font-bold tracking-tight sm:not-sr-only">Mise</h1>
       </div>
 
       <div className="flex items-center gap-2">
         <Button variant="outline" size="icon" className="size-10" aria-label="Previous week">
           <ChevronLeft />
         </Button>
-        <span className="min-w-32 text-center text-sm font-medium tabular-nums">
+        <span className="min-w-24 text-center text-xs font-medium whitespace-nowrap tabular-nums sm:min-w-32 sm:text-sm">
           21 – 27 Dec 2026
         </span>
         <Button variant="outline" size="icon" className="size-10" aria-label="Next week">
@@ -47,6 +48,7 @@ export const TopBar = () => {
 
       <div className="flex items-center gap-2">
         <UndoButton />
+        <ThemeToggle />
         <div className="hidden items-center gap-2 lg:flex">
           <Button
             variant={activePanel === 'recipes' ? 'secondary' : 'outline'}
