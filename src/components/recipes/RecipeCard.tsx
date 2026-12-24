@@ -1,3 +1,4 @@
+import { useDraggable } from '@dnd-kit/core'
 import { Clock } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
@@ -10,6 +11,9 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
+import { useWorkspace } from '@/hooks/useWorkspace'
+import { dragRecipeId, type DragData } from '@/lib/dnd'
+import { cn } from '@/lib/utils'
 import { useAddToPlan } from '@/hooks/useAddToPlan'
 import { usePlan } from '@/hooks/usePlan'
 import { capitalize, formatMinutes } from '@/lib/format'
@@ -24,9 +28,16 @@ type RecipeCardProps = {
 export const RecipeCard = ({ recipe, onSelect }: RecipeCardProps) => {
   const addToPlan = useAddToPlan()
   const { targetSlot } = usePlan()
+  const { isDesktop } = useWorkspace()
+
+  const { setNodeRef, listeners, isDragging } = useDraggable({
+    id: dragRecipeId(recipe.id),
+    disabled: !isDesktop,
+    data: { type: 'recipe', recipeId: recipe.id, title: recipe.title } satisfies DragData,
+  })
 
   return (
-    <Card>
+    <Card ref={setNodeRef} {...listeners} className={cn(isDragging && 'opacity-40')}>
       <CardHeader>
         <CardTitle role="heading" aria-level={3}>
           <Button

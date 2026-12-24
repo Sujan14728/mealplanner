@@ -100,6 +100,9 @@ export const RecipesPanel = () => {
           <span className="shrink-0">Adding to</span>
           <SlotSelect className="bg-background h-9" />
         </div>
+        <p className="text-muted-foreground hidden text-xs lg:block">
+          Tip: drag a recipe onto a slot in the planner, or press Add.
+        </p>
 
         <div className="flex gap-2">
           <div className="relative flex-1">

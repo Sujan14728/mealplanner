@@ -10,7 +10,8 @@ export type PlanContextValue = {
   setSelectedDay: (day: DayName) => void
   targetSlot: SlotKey
   chooseTarget: (slot: SlotKey) => void
-  placeRecipe: (recipeId: string) => void
+  placeRecipe: (recipeId: string, slot?: SlotKey) => void
+  moveRecipe: (from: SlotKey, to: SlotKey) => void
   removeRecipe: (slot: SlotKey) => void
   movingFrom: SlotKey | null
   startMove: (slot: SlotKey) => void

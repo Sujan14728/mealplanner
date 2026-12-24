@@ -20,8 +20,8 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 - [x] Add recipe
 - [x] Remove recipe
 - [x] Move recipe (tap: pick Move, then a slot; swaps if occupied)
-- [ ] Drag and drop
-- [ ] Keyboard alternative
+- [x] Drag and drop (recipe to slot, slot to slot, slot to remove zone)
+- [x] Keyboard alternative (dnd-kit keyboard drag, plus Add button and slot menu)
 - [x] Tap alternative
 
 ### Shopping list
@@ -79,7 +79,7 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 2. [x] Recipes list logic: search, filters, sort, states
 3. [x] Plan state: add, remove, move (tap and select first)
 4. [x] Undo
-5. [ ] Drag and drop (pointer, touch, keyboard)
+5. [x] Drag and drop (pointer, touch, keyboard)
 6. [ ] Shopping list logic
 7. [ ] Add-recipe form validation and saving
 8. [ ] Persistence (localStorage)
@@ -92,3 +92,5 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 - [ ] Empty-week hint in the planner
 - [ ] Week switcher and "This week" button are still static
 - [ ] Warn when a recipe's meal type does not match the slot (currently allowed)
+- [ ] Test dragging by hand (mouse, touch device, keyboard) and fix what breaks
+- [ ] Mobile: recipes cannot be dragged out of the sheet (tap Add is the path)

@@ -66,14 +66,23 @@ export const PlanProvider = ({ children }: { children: ReactNode }) => {
     setSelectedDay(dayOf(slot))
   }
 
-  const placeRecipe = (recipeId: string) => {
+  const placeRecipe = (recipeId: string, slot: SlotKey = targetSlot) => {
     const title = lookup(recipeId)?.title ?? 'Recipe'
-    const label = plan[targetSlot]
-      ? `Replaced ${titleAt(targetSlot)} with ${title}`
-      : `Added ${title} to ${describeSlot(targetSlot)}`
-    apply({ type: 'place', slot: targetSlot, recipeId }, label)
+    const label = plan[slot]
+      ? `Replaced ${titleAt(slot)} with ${title}`
+      : `Added ${title} to ${describeSlot(slot)}`
+    apply({ type: 'place', slot, recipeId }, label)
     setChosenSlot(null)
-    setSelectedDay(dayOf(targetSlot))
+    setSelectedDay(dayOf(slot))
+  }
+
+  const moveRecipe = (from: SlotKey, to: SlotKey) => {
+    if (from === to || !plan[from]) return
+    const label = plan[to]
+      ? `Swapped ${titleAt(from)} and ${titleAt(to)}`
+      : `Moved ${titleAt(from)} to ${describeSlot(to)}`
+    apply({ type: 'move', from, to }, label)
+    setSelectedDay(dayOf(to))
   }
 
   const removeRecipe = (slot: SlotKey) => {
@@ -85,13 +94,7 @@ export const PlanProvider = ({ children }: { children: ReactNode }) => {
   const cancelMove = useCallback(() => setMovingFrom(null), [])
 
   const dropOn = (slot: SlotKey) => {
-    if (movingFrom && movingFrom !== slot) {
-      const label = plan[slot]
-        ? `Swapped ${titleAt(movingFrom)} and ${titleAt(slot)}`
-        : `Moved ${titleAt(movingFrom)} to ${describeSlot(slot)}`
-      apply({ type: 'move', from: movingFrom, to: slot }, label)
-      setSelectedDay(dayOf(slot))
-    }
+    if (movingFrom) moveRecipe(movingFrom, slot)
     setMovingFrom(null)
   }
 
@@ -105,6 +108,7 @@ export const PlanProvider = ({ children }: { children: ReactNode }) => {
         targetSlot,
         chooseTarget,
         placeRecipe,
+        moveRecipe,
         removeRecipe,
         movingFrom,
         startMove,
