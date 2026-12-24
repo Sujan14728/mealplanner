@@ -2,6 +2,7 @@ import { BookOpen, CalendarDays, ListChecks, type LucideIcon } from 'lucide-reac
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { useShopping } from '@/hooks/useShopping'
 import { useWorkspace } from '@/hooks/useWorkspace'
 import type { PanelId } from '@/types/workspace'
 
@@ -12,6 +13,7 @@ const ITEMS: { id: PanelId | null; label: string; icon: LucideIcon }[] = [
 ]
 
 export const BottomNav = () => {
+  const { remainingCount } = useShopping()
   const { panel: activePanel, setPanel: onSelect } = useWorkspace()
 
   return (
@@ -31,8 +33,8 @@ export const BottomNav = () => {
           >
             <Icon className="size-5" />
             {label}
-            {id === 'shopping' && (
-              <Badge className="absolute top-1 left-1/2 ml-2 tabular-nums">57</Badge>
+            {id === 'shopping' && remainingCount > 0 && (
+              <Badge className="absolute top-1 left-1/2 ml-2 tabular-nums">{remainingCount}</Badge>
             )}
           </Button>
         )

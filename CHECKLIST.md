@@ -26,11 +26,11 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 
 ### Shopping list
 
-- [ ] Auto-update when the plan changes
-- [ ] Combine identical ingredients
-- [ ] g/kg and ml/l conversion (plus tsp/tbsp and to-taste rules)
-- [~] Checkboxes, progress, hide checked
-- [~] Copy list
+- [x] Auto-update when the plan changes
+- [x] Combine identical ingredients
+- [x] g/kg, ml/l and tsp/tbsp conversion, to-taste rule
+- [x] Checkboxes, progress, hide checked
+- [x] Copy list (copies unchecked items)
 
 ### Add a recipe
 
@@ -46,7 +46,7 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 ### States and responsiveness
 
 - [x] Loading state (recipes)
-- [~] Empty states (recipes done; plan and shopping list left)
+- [~] Empty states (recipes and shopping list done; empty planner hint left)
 - [x] Error state with retry (recipes)
 - [x] Desktop layout
 - [x] Mobile layout
@@ -67,10 +67,10 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 - [ ] Dark/light mode toggle
 - [ ] Final theme (palette, fonts, meal colours, both modes)
 - [ ] Safe-area inset on mobile
-- [ ] Replace hard-coded values (57 badge, 17 planned meals)
+- [x] Replace hard-coded values (57 badge, 17 planned meals)
 - [x] Lift state so the mobile "Adding to" banner works
 - [x] Controlled filters and search
-- [ ] Keep recipe selection and checked items when the panel closes
+- [~] Keep recipe selection and checked items when the panel closes (checked items kept; recipe selection and filters still reset)
 - [x] Stop prop-drilling `onNewRecipe` (WorkspaceContext)
 
 ## Order of work
@@ -80,7 +80,7 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 3. [x] Plan state: add, remove, move (tap and select first)
 4. [x] Undo
 5. [x] Drag and drop (pointer, touch, keyboard)
-6. [ ] Shopping list logic
+6. [x] Shopping list logic
 7. [ ] Add-recipe form validation and saving
 8. [ ] Persistence (localStorage)
 9. [ ] Dark/light toggle, then final theme

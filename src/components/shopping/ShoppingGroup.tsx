@@ -1,9 +1,9 @@
 import { Checkbox } from '@/components/ui/checkbox'
-import type { FakeShoppingGroup } from '@/data/fakeShopping'
+import type { ShoppingGroupData } from '@/lib/shopping'
 import { cn } from '@/lib/utils'
 
 type ShoppingGroupProps = {
-  group: FakeShoppingGroup
+  group: ShoppingGroupData
   checked: Set<string>
   onToggle: (id: string) => void
 }
@@ -14,7 +14,7 @@ export const ShoppingGroup = ({ group, checked, onToggle }: ShoppingGroupProps) 
       <div className="flex items-baseline justify-between">
         <h4 className="text-sm font-semibold">{group.category}</h4>
         <span className="text-muted-foreground text-xs tabular-nums">
-          {group.items.length} items
+          {group.items.length} {group.items.length === 1 ? 'item' : 'items'}
         </span>
       </div>
 
@@ -44,11 +44,11 @@ export const ShoppingGroup = ({ group, checked, onToggle }: ShoppingGroupProps) 
                 </span>
                 <span
                   className={cn(
-                    'text-sm font-medium tabular-nums',
+                    'text-right text-sm font-medium tabular-nums',
                     isChecked && 'text-muted-foreground line-through',
                   )}
                 >
-                  {item.quantity}
+                  {item.label}
                 </span>
               </label>
             </li>

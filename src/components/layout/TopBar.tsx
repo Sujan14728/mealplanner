@@ -10,9 +10,11 @@ import {
 import { UndoButton } from '@/components/layout/UndoButton'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { useShopping } from '@/hooks/useShopping'
 import { useWorkspace } from '@/hooks/useWorkspace'
 
 export const TopBar = () => {
+  const { remainingCount } = useShopping()
   const {
     panel: activePanel,
     togglePanel: onTogglePanel,
@@ -59,13 +61,15 @@ export const TopBar = () => {
           <Button
             variant={activePanel === 'shopping' ? 'secondary' : 'outline'}
             aria-pressed={activePanel === 'shopping'}
-            aria-label="Shopping list"
+            aria-label={
+              remainingCount > 0 ? `Shopping list, ${remainingCount} items left` : 'Shopping list'
+            }
             className="h-10 px-3"
             onClick={() => onTogglePanel('shopping')}
           >
             <ListChecks />
             Shopping list
-            <Badge className="tabular-nums">57</Badge>
+            {remainingCount > 0 && <Badge className="tabular-nums">{remainingCount}</Badge>}
           </Button>
           <Button className="h-10 px-3" onClick={onNewRecipe}>
             <Plus />
