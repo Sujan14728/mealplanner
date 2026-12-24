@@ -10,6 +10,8 @@ import {
   INITIAL_HISTORY,
   type PlanAction,
 } from '@/lib/planReducer'
+import { loadStored, saveStored } from '@/lib/storage'
+import { storedPlanSchema } from '@/schemas/stored'
 import { ALL_SLOTS, dayOf, describeSlot, TODAY, type DayName, type SlotKey } from '@/lib/week'
 
 const isTyping = (target: EventTarget | null) =>
@@ -17,13 +19,21 @@ const isTyping = (target: EventTarget | null) =>
   (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
 
 export const PlanProvider = ({ children }: { children: ReactNode }) => {
-  const [history, dispatch] = useReducer(historyReducer, INITIAL_HISTORY)
+  const [history, dispatch] = useReducer(historyReducer, INITIAL_HISTORY, (initial) => ({
+    ...initial,
+    present: loadStored('plan', storedPlanSchema, {}),
+  }))
   const [chosenSlot, setChosenSlot] = useState<SlotKey | null>(null)
   const [selectedDay, setSelectedDay] = useState<DayName>(TODAY)
   const [movingFrom, setMovingFrom] = useState<SlotKey | null>(null)
   const lookup = useRecipeLookup()
 
   const plan = history.present
+
+  useEffect(() => {
+    saveStored('plan', plan)
+  }, [plan])
+
   const lastEntry = history.past.at(-1)
   const undoLabel = lastEntry?.label ?? null
 

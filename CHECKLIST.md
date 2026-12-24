@@ -82,7 +82,7 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 5. [x] Drag and drop (pointer, touch, keyboard)
 6. [x] Shopping list logic
 7. [x] Add-recipe form validation and saving
-8. [ ] Persistence (localStorage)
+8. [x] Persistence (localStorage)
 9. [ ] Dark/light toggle, then final theme
 10. [ ] Accessibility pass
 11. [ ] README, GitHub, deploy
@@ -96,3 +96,4 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 - [ ] Mobile: recipes cannot be dragged out of the sheet (tap Add is the path)
 - [ ] Reject a new recipe whose title already exists
 - [ ] Custom recipes are hidden if the recipe load fails
+- [ ] Persistence: sync between browser tabs, a Reset / Clear week button
