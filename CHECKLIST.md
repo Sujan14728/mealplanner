@@ -112,3 +112,5 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 - [x] "1 servings" now reads "1 serving"
 - [ ] Try the app with a real screen reader (NVDA / VoiceOver); automated checks cannot judge the spoken result
 - [ ] Mouse drag and touch drag still to try by hand
+- [x] Removed the "Adding to" selector and tip; filters moved into a popover with Apply; sort moved next to Clear filters
+- [ ] Mobile: nothing shows the destination slot while the recipes sheet is open (the toast confirms after adding)

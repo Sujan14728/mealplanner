@@ -18,9 +18,9 @@ Add `?fail=1` to the URL to see the error state of the recipe loader.
 
 ## What it does
 
-- **Recipes:** loaded like an API call (short delay, `fetch`, validation). Search by name or ingredient, filter by meal, diet and cooking time, sort by name, time or difficulty.
+- **Recipes:** loaded like an API call (short delay, `fetch`, validation). Search by name or ingredient. Filters (meal, diet, cooking time) sit behind a filter button next to the search and apply when you press Apply. Sort by name, time or difficulty from the list header.
 - **Weekly plan:** 7 days by 3 meals. Add, replace, move (swap if the slot is taken) and remove.
-- **Drag and drop or not:** every drag has an alternative. Drag a recipe card or a planned meal with the mouse or by touch; use the keyboard (Space, arrow keys, Space); or use the Add button, the slot dropdown, and the ⋯ menu on each planned meal.
+- **Drag and drop or not:** every drag has an alternative. Drag a recipe card or a planned meal with the mouse or by touch; use the keyboard (Space, arrow keys, Space); or use the Add button and the ⋯ menu on each planned meal.
 - **Undo:** button, Ctrl/Cmd+Z, and an Undo action on every toast. Up to 50 steps.
 - **Shopping list:** built from the plan, so it updates on every change, including undo. Identical ingredients are combined, units are converted (g and kg, ml and l, tsp and tbsp), items can be ticked off, hidden once ticked, and copied as text.
 - **Add a recipe:** form with ingredient rows you can add and remove, and field-level validation. New recipes appear in the list straight away.
@@ -32,7 +32,7 @@ Add `?fail=1` to the URL to see the error state of the recipe loader.
 
 **The week is always on screen.** Planning is the main task, and a recipe list that covers the plan would hide what you are filling. On desktop the recipes and shopping list open in a panel that pushes the planner aside instead of covering it. On mobile there is no room for both, so the same content opens as a bottom sheet and the planner shows one day at a time with a day strip.
 
-**You always know where "Add" will land.** The recipes panel shows "Adding to Thu 24 · Dinner" with a dropdown, and highlights that slot in the planner. Without a choice it uses the first empty slot, and after each add it moves on to the next one, so filling a day is a few taps.
+**Adding is quick and confirmed.** Tap an empty slot and the recipes open aimed at it (the slot is highlighted). Or just press Add and the recipe goes to the first empty slot, then the next one after that, so filling a day is a few taps. A toast says exactly where it went, with Undo. The recipe details view also has a slot dropdown for a specific slot.
 
 **Mistakes are cheap, not blocked.** There are no confirmation dialogs. Every change can be undone, and the Undo button names the change it would undo.
 

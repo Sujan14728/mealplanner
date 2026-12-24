@@ -3,17 +3,29 @@ import { CircleAlert, Plus, Search, SearchX } from 'lucide-react'
 
 import { RecipeCard } from '@/components/recipes/RecipeCard'
 import { RecipeDetails } from '@/components/recipes/RecipeDetails'
-import { RecipeFilters } from '@/components/recipes/RecipeFilters'
+import { FilterPopover } from '@/components/recipes/FilterPopover'
 import { RecipeListSkeleton } from '@/components/recipes/RecipeListSkeleton'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { Input } from '@/components/ui/input'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { SlotSelect } from '@/components/planner/SlotSelect'
 import { useRecipesContext } from '@/hooks/useRecipesContext'
 import { useWorkspace } from '@/hooks/useWorkspace'
-import { DEFAULT_QUERY, hasActiveFilters, queryRecipes, type RecipeQuery } from '@/lib/recipeQuery'
+import {
+  DEFAULT_QUERY,
+  hasActiveFilters,
+  queryRecipes,
+  type RecipeQuery,
+  type SortKey,
+} from '@/lib/recipeQuery'
 
 export const RecipesPanel = () => {
   const { openNewRecipe: onNewRecipe } = useWorkspace()
@@ -23,6 +35,8 @@ export const RecipesPanel = () => {
 
   const updateQuery = (changes: Partial<RecipeQuery>) =>
     setQuery((current) => ({ ...current, ...changes }))
+
+  const clearFilters = () => setQuery((current) => ({ ...DEFAULT_QUERY, sort: current.sort }))
 
   const allRecipes = recipesState.status === 'success' ? recipesState.recipes : []
   const selected = allRecipes.find((recipe) => recipe.id === selectedId)
@@ -73,7 +87,7 @@ export const RecipesPanel = () => {
             <EmptyTitle>No recipes match</EmptyTitle>
             <EmptyDescription>Try a different search or remove some filters.</EmptyDescription>
           </EmptyHeader>
-          <Button variant="outline" onClick={() => setQuery(DEFAULT_QUERY)}>
+          <Button variant="outline" onClick={clearFilters}>
             Clear filters
           </Button>
         </Empty>
@@ -96,14 +110,6 @@ export const RecipesPanel = () => {
   return (
     <>
       <div className="space-y-3 border-b p-4">
-        <div className="bg-muted flex items-center gap-3 rounded-lg py-1 pr-1 pl-3 text-sm font-medium">
-          <span className="shrink-0">Adding to</span>
-          <SlotSelect className="bg-background h-9" />
-        </div>
-        <p className="text-muted-foreground hidden text-xs lg:block">
-          Tip: drag a recipe onto a slot in the planner, or press Add.
-        </p>
-
         <div className="flex gap-2">
           <div className="relative flex-1">
             <Search
@@ -112,7 +118,7 @@ export const RecipesPanel = () => {
             />
             <Input
               type="search"
-              placeholder="Search by name or ingredient"
+              placeholder="Search recipes"
               aria-label="Search recipes"
               className="h-10 pl-9"
               value={query.search}
@@ -120,6 +126,11 @@ export const RecipesPanel = () => {
               onChange={(event) => updateQuery({ search: event.target.value })}
             />
           </div>
+          <FilterPopover
+            query={query}
+            disabled={!isReady}
+            onApply={(values) => updateQuery(values)}
+          />
           <Button variant="outline" className="h-10 lg:hidden" onClick={onNewRecipe}>
             <Plus />
             New
@@ -131,23 +142,39 @@ export const RecipesPanel = () => {
         <div className="space-y-4 p-4">
           {isReady && (
             <>
-              <RecipeFilters query={query} onChange={updateQuery} />
-
-              <div className="flex items-center justify-between text-sm">
+              <div className="flex items-center justify-between gap-2 text-sm">
                 <p className="text-muted-foreground" aria-live="polite">
                   <strong className="text-foreground">
                     {results.length} {results.length === 1 ? 'recipe' : 'recipes'}
                   </strong>
                   {filtersActive && ` of ${allRecipes.length}`}
                 </p>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  disabled={!filtersActive}
-                  onClick={() => setQuery(DEFAULT_QUERY)}
-                >
-                  Clear filters
-                </Button>
+                <div className="flex items-center gap-1">
+                  <Select
+                    value={query.sort}
+                    onValueChange={(value) => updateQuery({ sort: value as SortKey })}
+                  >
+                    <SelectTrigger
+                      aria-label="Sort recipes"
+                      className="w-40 border-0 shadow-none data-[size=default]:h-9"
+                    >
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent align="end">
+                      <SelectItem value="name">Name (A to Z)</SelectItem>
+                      <SelectItem value="time">Quickest first</SelectItem>
+                      <SelectItem value="difficulty">Easiest first</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    disabled={!filtersActive}
+                    onClick={clearFilters}
+                  >
+                    Clear filters
+                  </Button>
+                </div>
               </div>
             </>
           )}

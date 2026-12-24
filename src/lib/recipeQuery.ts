@@ -70,3 +70,14 @@ export const queryRecipes = (recipes: Recipe[], query: RecipeQuery) =>
         matchesTime(recipe, query.time),
     )
     .sort(compareRecipes(query.sort))
+
+export type FilterValues = Pick<RecipeQuery, 'meal' | 'diets' | 'time'>
+
+export const pickFilters = (query: RecipeQuery): FilterValues => ({
+  meal: query.meal,
+  diets: query.diets,
+  time: query.time,
+})
+
+export const countActiveFilters = (values: FilterValues) =>
+  (values.meal ? 1 : 0) + values.diets.length + (values.time !== 'any' ? 1 : 0)
