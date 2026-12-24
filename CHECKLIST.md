@@ -55,7 +55,7 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 
 - [ ] Public live link
 - [ ] Repository on GitHub
-- [ ] README (design decisions, incomplete features, future improvements)
+- [x] README (design decisions, incomplete features, future improvements)
 
 ## Open issues
 
@@ -85,9 +85,10 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 8. [x] Persistence (localStorage)
 9. [x] Dark/light toggle, then final theme
 10. [x] Accessibility pass
-11. [ ] README, GitHub, deploy
+11. [~] README, GitHub, deploy
 
 ## Added during Step 3
+
 - [ ] Open recipe details from a planner slot
 - [ ] Empty-week hint in the planner
 - [ ] Week switcher and "This week" button are still static
@@ -101,6 +102,7 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 - [x] Check the top bar at 320 and 360 px wide (brand icon hides below 380 px)
 
 ## Added during Step 10 (accessibility pass, all fixed)
+
 - [x] Focus returned to the page body after closing a dialog or panel: now returns to the button that opened it
 - [x] Page scrolled sideways at 320 px: fixed (WCAG reflow)
 - [x] Visible text not in the accessible name (day buttons, Shopping list button, planned slots): fixed

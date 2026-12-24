@@ -1,32 +1,96 @@
-# React + TypeScript + Vite
+# Mise: weekly meal planner
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A single-page app for planning breakfast, lunch and dinner for a week and getting a combined shopping list.
 
-Currently, two official plugins are available:
+- Live app: _add link_
+- Source: _add link_
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run it
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # type-check and production build
+npm run lint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Add `?fail=1` to the URL to see the error state of the recipe loader.
+
+## What it does
+
+- **Recipes:** loaded like an API call (short delay, `fetch`, validation). Search by name or ingredient, filter by meal, diet and cooking time, sort by name, time or difficulty.
+- **Weekly plan:** 7 days by 3 meals. Add, replace, move (swap if the slot is taken) and remove.
+- **Drag and drop or not:** every drag has an alternative. Drag a recipe card or a planned meal with the mouse or by touch; use the keyboard (Space, arrow keys, Space); or use the Add button, the slot dropdown, and the ⋯ menu on each planned meal.
+- **Undo:** button, Ctrl/Cmd+Z, and an Undo action on every toast. Up to 50 steps.
+- **Shopping list:** built from the plan, so it updates on every change, including undo. Identical ingredients are combined, units are converted (g and kg, ml and l, tsp and tbsp), items can be ticked off, hidden once ticked, and copied as text.
+- **Add a recipe:** form with ingredient rows you can add and remove, and field-level validation. New recipes appear in the list straight away.
+- **States:** loading skeletons, an error with retry, and empty states for no recipes, no search results, an empty shopping list and a finished one.
+- **Saved in the browser:** the plan, your own recipes, ticked shopping items, and the theme.
+- **Light, dark or system theme.**
+
+## Design decisions
+
+**The week is always on screen.** Planning is the main task, and a recipe list that covers the plan would hide what you are filling. On desktop the recipes and shopping list open in a panel that pushes the planner aside instead of covering it. On mobile there is no room for both, so the same content opens as a bottom sheet and the planner shows one day at a time with a day strip.
+
+**You always know where "Add" will land.** The recipes panel shows "Adding to Thu 24 · Dinner" with a dropdown, and highlights that slot in the planner. Without a choice it uses the first empty slot, and after each add it moves on to the next one, so filling a day is a few taps.
+
+**Mistakes are cheap, not blocked.** There are no confirmation dialogs. Every change can be undone, and the Undo button names the change it would undo.
+
+**Dragging is never the only way.** Dragging is a shortcut. The same actions exist for keyboard, tap and screen reader users. Move mode (choose "Move to another slot", then tap the destination) also works across days on mobile, where a one-day view cannot drag across days.
+
+**One source of truth.** The plan stores recipe ids, not copies. The shopping list and counts are computed from the plan and never stored, so they cannot go out of date. The plan is changed by one pure reducer, and undo is a history around it.
+
+**Shopping list rules.**
+
+- Quantities are used as given in the recipe. Servings are not scaled.
+- Amounts are added within a unit family only: g with kg, ml with l, tsp with tbsp. Counts (piece, clove, slice) are never converted into each other, and a weight is never added to a spoon. If an ingredient appears in two families, it stays on one row, for example "200 g + 2 tsp".
+- "To taste" ingredients (no quantity) are never added up.
+- Each row notes how many meals use it and, when units were mixed, the original amounts ("600 ml + ½ l + ½ l").
+- Matching is by name, ignoring case and spaces.
+
+**Handling the messy data.** Missing description: not shown. Missing cooking time: "Time not set", sorted last, and left out when a time filter is on, because it cannot be promised as quick. Missing quantity: "To taste". Long titles: clamped to three lines in the planner and wrapped in cards. A recipe that fails validation is skipped with a console warning, so one bad record does not break the list.
+
+**Visual design.** A warm paper background and a deep green primary. Breakfast, lunch and dinner each have a tint with an icon and a label, so colour is never the only cue. Bricolage Grotesque for headings and Figtree for text, self-hosted. Light and dark values were chosen separately, and contrast was calculated for every pair.
+
+**Accessibility.** Keyboard operable throughout, with a skip link and visible focus rings. Focus returns to the opener when a dialog or panel closes. Controls have names that include their visible text. Drag actions are announced to screen readers ("Picked up Aloo Paratha", "Dropped on Wed 23 · Lunch"). Reduced-motion settings are respected. Targets are at least 40 px, and the page does not scroll sideways at 320 px. It was checked with axe-core in light and dark, desktop and phone, with 0 violations, plus scripted keyboard tests.
+
+## Tech
+
+React 19, TypeScript, Vite, Tailwind CSS v4, Radix UI primitives through shadcn/ui (copied into `src/components/ui` and restyled with our own tokens, fonts and meal colours, not used as a ready-made theme), zod for validating recipe data and the form, react-hook-form, dnd-kit, motion, sonner, next-themes.
+
+State is React state plus a reducer and four contexts (recipes, workspace, plan, shopping). No state library, because the state is small and has clear owners. Pure logic lives in `src/lib` (plan reducer, recipe query, shopping list, formatting), with no React in it.
+
+```
+src/
+  api/          fake API call for recipes
+  schemas/      zod schemas (recipe, form, stored data)
+  lib/          plan reducer + undo history, search/filter/sort, shopping list, formatting
+  context/      recipes, workspace, plan, shopping providers
+  hooks/        useRecipes, usePlan, useWorkspace, ...
+  components/   layout, planner, recipes, shopping, ui
+public/recipes.json
+```
+
+## What I did not complete
+
+- **No automated tests.** The pure functions (plan reducer, shopping merge, recipe query) are the first place I would add them. I checked them with throwaway scripts, and the UI with axe-core and keyboard scripts run in a browser.
+- **One week only.** The week switcher and "This week" button are decorative, and the dates are fixed.
+- **No redo.** Undo only covers plan changes, not new recipes or ticked shopping items.
+- **Not tried by hand on a real device:** touch dragging. It was not tested with a real screen reader either.
+- **Mobile:** recipes cannot be dragged out of the bottom sheet, because it covers the planner. Tap Add instead.
+- **A recipe can go in any slot,** for example a breakfast recipe at dinner, with no warning.
+- **Shopping list matching is by exact name,** so "tomato" and "tomatoes" are separate rows. Row amounts can still grow after you tick a row.
+- **Recipe details cannot be opened from a planner slot,** only from the recipe list.
+- **No duplicate-title check** when adding a recipe.
+- **Two browser tabs can overwrite each other,** because there is no cross-tab sync.
+
+## What I would do with more time
+
+- Tests: reducer and shopping-merge unit tests, a few component tests, and one end-to-end drag test.
+- Multiple weeks with their own plans, and a real week switcher.
+- Redo, and undo for shopping ticks and recipes.
+- Ingredient name normalisation (plurals, synonyms) and a pantry list to subtract from the shopping list.
+- Open recipe details from a planner slot, and warn when a recipe does not fit the meal.
+- Edit and delete custom recipes, with a duplicate check.
+- A real backend, so plans survive across devices and can be shared.
+- A test with real screen readers and people, and more checks on real phones.
