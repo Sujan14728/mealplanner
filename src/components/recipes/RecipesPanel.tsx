@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Search } from 'lucide-react'
+import { Plus, Search } from 'lucide-react'
 
 import { RecipeCard } from '@/components/recipes/RecipeCard'
 import { RecipeDetails } from '@/components/recipes/RecipeDetails'
@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { FAKE_RECIPES } from '@/data/fakeRecipes'
 
-export const RecipesPanel = () => {
+export const RecipesPanel = ({ onNewRecipe }: { onNewRecipe: () => void }) => {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const selected = FAKE_RECIPES.find((recipe) => recipe.id === selectedId)
 
@@ -27,17 +27,23 @@ export const RecipesPanel = () => {
           </Button>
         </div>
 
-        <div className="relative">
-          <Search
-            className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
-            aria-hidden="true"
-          />
-          <Input
-            type="search"
-            placeholder="Search by name or ingredient"
-            aria-label="Search recipes"
-            className="h-10 pl-9"
-          />
+        <div className="flex gap-2">
+          <div className="relative flex-1">
+            <Search
+              className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
+              aria-hidden="true"
+            />
+            <Input
+              type="search"
+              placeholder="Search by name or ingredient"
+              aria-label="Search recipes"
+              className="h-10 pl-9"
+            />
+          </div>
+          <Button variant="outline" className="h-10 lg:hidden" onClick={onNewRecipe}>
+            <Plus />
+            New
+          </Button>
         </div>
       </div>
 

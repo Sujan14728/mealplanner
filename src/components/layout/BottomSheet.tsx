@@ -9,9 +9,10 @@ import { PANEL_TITLES, type PanelId } from '@/types/workspace'
 type BottomSheetProps = {
   panel: PanelId | null
   onClose: () => void
+  onNewRecipe: () => void
 }
 
-export const BottomSheet = ({ panel, onClose }: BottomSheetProps) => {
+export const BottomSheet = ({ panel, onClose, onNewRecipe }: BottomSheetProps) => {
   const [lastPanel, setLastPanel] = useState<PanelId>('recipes')
   if (panel && panel !== lastPanel) setLastPanel(panel)
 
@@ -40,7 +41,7 @@ export const BottomSheet = ({ panel, onClose }: BottomSheetProps) => {
         </SheetHeader>
 
         <div className="flex min-h-0 flex-1 flex-col">
-          <PanelContent panel={lastPanel} />
+          <PanelContent panel={lastPanel} onNewRecipe={onNewRecipe} />
         </div>
       </SheetContent>
     </Sheet>

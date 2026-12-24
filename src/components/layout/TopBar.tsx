@@ -14,9 +14,10 @@ import type { PanelId } from '@/types/workspace'
 type TopBarProps = {
   activePanel: PanelId | null
   onTogglePanel: (panel: PanelId) => void
+  onNewRecipe: () => void
 }
 
-export const TopBar = ({ activePanel, onTogglePanel }: TopBarProps) => {
+export const TopBar = ({ activePanel, onTogglePanel, onNewRecipe }: TopBarProps) => {
   return (
     <header className="bg-background flex h-16 shrink-0 items-center justify-between gap-4 border-b px-4 lg:px-6">
       <div className="flex items-center gap-2">
@@ -63,7 +64,7 @@ export const TopBar = ({ activePanel, onTogglePanel }: TopBarProps) => {
           Shopping list
           <Badge className="tabular-nums">57</Badge>
         </Button>
-        <Button className="h-10 px-3">
+        <Button className="h-10 px-3" onClick={onNewRecipe}>
           <Plus />
           New recipe
         </Button>

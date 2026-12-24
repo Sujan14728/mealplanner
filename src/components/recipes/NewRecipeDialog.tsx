@@ -1,0 +1,53 @@
+import { X } from 'lucide-react'
+
+import { NewRecipeForm } from '@/components/recipes/NewRecipeForm'
+import { Button } from '@/components/ui/button'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+
+type NewRecipeDialogProps = {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  isDesktop: boolean
+}
+
+export const NewRecipeDialog = ({ open, onOpenChange, isDesktop }: NewRecipeDialogProps) => {
+  const form = <NewRecipeForm onCancel={() => onOpenChange(false)} />
+
+  if (isDesktop) {
+    return (
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent
+          aria-describedby={undefined}
+          className="flex h-[90dvh] flex-col gap-0 p-0 sm:max-w-2xl"
+        >
+          <DialogHeader className="border-b p-6 pr-14">
+            <DialogTitle className="text-xl font-semibold">New recipe</DialogTitle>
+          </DialogHeader>
+          {form}
+        </DialogContent>
+      </Dialog>
+    )
+  }
+
+  return (
+    <Sheet open={open} onOpenChange={onOpenChange}>
+      <SheetContent
+        side="bottom"
+        showCloseButton={false}
+        aria-describedby={undefined}
+        className="gap-0 rounded-t-2xl p-0 data-[side=bottom]:h-[95dvh]"
+      >
+        <SheetHeader className="flex-row items-center justify-between border-b">
+          <SheetTitle className="text-lg font-semibold tracking-tight">New recipe</SheetTitle>
+          <SheetClose asChild>
+            <Button variant="outline" size="icon" className="size-10" aria-label="Close form">
+              <X />
+            </Button>
+          </SheetClose>
+        </SheetHeader>
+        {form}
+      </SheetContent>
+    </Sheet>
+  )
+}

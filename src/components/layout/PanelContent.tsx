@@ -2,6 +2,11 @@ import { RecipesPanel } from '@/components/recipes/RecipesPanel'
 import { ShoppingPanel } from '@/components/shopping/ShoppingPanel'
 import type { PanelId } from '@/types/workspace'
 
-export const PanelContent = ({ panel }: { panel: PanelId }) => {
-  return panel === 'recipes' ? <RecipesPanel /> : <ShoppingPanel />
+type PanelContentProps = {
+  panel: PanelId
+  onNewRecipe: () => void
+}
+
+export const PanelContent = ({ panel, onNewRecipe }: PanelContentProps) => {
+  return panel === 'recipes' ? <RecipesPanel onNewRecipe={onNewRecipe} /> : <ShoppingPanel />
 }
