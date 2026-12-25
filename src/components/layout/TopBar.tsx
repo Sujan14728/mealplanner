@@ -31,7 +31,9 @@ export const TopBar = () => {
         <span className="bg-primary text-primary-foreground hidden size-8 items-center justify-center rounded-lg min-[380px]:flex">
           <UtensilsCrossed className="size-4" aria-hidden="true" />
         </span>
-        <h1 className="sr-only text-2xl font-bold tracking-tight sm:not-sr-only">Mise</h1>
+        <h1 className="sr-only text-2xl font-bold tracking-tight sm:not-sr-only lg:max-xl:sr-only">
+          Mise
+        </h1>
       </div>
 
       <div className="flex items-center gap-2">
@@ -44,7 +46,7 @@ export const TopBar = () => {
         >
           <ChevronLeft />
         </Button>
-        <span className="min-w-24 text-center text-xs font-medium whitespace-nowrap tabular-nums sm:min-w-32 sm:text-sm">
+        <span className="min-w-24 text-center text-xs font-medium whitespace-nowrap tabular-nums sm:w-36 sm:text-sm">
           {weekLabel}
         </span>
         <Button
@@ -88,12 +90,13 @@ export const TopBar = () => {
           >
             <ListChecks />
             Shopping list
-            {remainingCount > 0 && (
-              <Badge className="tabular-nums">
-                {remainingCount}
-                <span className="sr-only"> items left</span>
-              </Badge>
-            )}
+            <Badge
+              variant={remainingCount === 0 ? 'secondary' : 'default'}
+              className="min-w-8 justify-center tabular-nums"
+            >
+              {remainingCount}
+              <span className="sr-only"> items left</span>
+            </Badge>
           </Button>
           <Button className="h-10 px-3" onClick={onNewRecipe}>
             <Plus />

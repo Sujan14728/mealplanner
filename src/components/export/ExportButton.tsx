@@ -44,7 +44,7 @@ export const ExportButton = ({ className }: { className?: string }) => {
       onClick={exportPdf}
     >
       <FileDown />
-      <span className="hidden lg:inline">PDF</span>
+      <span className="hidden xl:inline">PDF</span>
     </Button>
   )
 }

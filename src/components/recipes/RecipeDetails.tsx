@@ -4,7 +4,11 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
+import { usePlan } from '@/hooks/usePlan'
 import { capitalize, formatMinutes, formatQuantity } from '@/lib/format'
+import { MEAL_STYLES } from '@/lib/mealStyles'
+import { cn } from '@/lib/utils'
+import { describeSlot, mealOf } from '@/lib/week'
 import type { Recipe } from '@/schemas/recipe'
 
 type RecipeDetailsProps = {
@@ -13,6 +17,9 @@ type RecipeDetailsProps = {
 }
 
 export const RecipeDetails = ({ recipe, onBack }: RecipeDetailsProps) => {
+  const { plan, slots, weekLabel } = usePlan()
+  const plannedSlots = slots.filter((slot) => plan[slot.key] === recipe.id)
+
   return (
     <>
       <div className="border-b p-2">
@@ -53,6 +60,42 @@ export const RecipeDetails = ({ recipe, onBack }: RecipeDetailsProps) => {
               <dd className="font-semibold tabular-nums">{recipe.servings}</dd>
             </div>
           </dl>
+
+          <section aria-labelledby="planned-heading">
+            <div className="mb-2 flex items-baseline justify-between gap-3">
+              <h4 id="planned-heading" className="text-lg font-semibold">
+                In your plan
+              </h4>
+              <span className="text-muted-foreground text-sm">{weekLabel}</span>
+            </div>
+            {plannedSlots.length === 0 ? (
+              <p className="text-muted-foreground text-sm">Not planned in this week.</p>
+            ) : (
+              <>
+                <p className="text-muted-foreground mb-2 text-sm">
+                  Planned {plannedSlots.length === 1 ? 'once' : `${plannedSlots.length} times`} this
+                  week.
+                </p>
+                <ul className="flex flex-wrap gap-1.5">
+                  {plannedSlots.map((slot) => {
+                    const { icon: Icon, chip } = MEAL_STYLES[mealOf(slot.key)]
+                    return (
+                      <li
+                        key={slot.key}
+                        className={cn(
+                          'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-medium',
+                          chip,
+                        )}
+                      >
+                        <Icon className="size-4" aria-hidden="true" />
+                        {describeSlot(slot.key)}
+                      </li>
+                    )
+                  })}
+                </ul>
+              </>
+            )}
+          </section>
 
           <section>
             <div className="mb-2 flex items-baseline justify-between">
