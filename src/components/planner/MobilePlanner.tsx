@@ -1,3 +1,4 @@
+import { ExportButton } from '@/components/export/ExportButton'
 import { RemoveZone } from '@/components/planner/RemoveZone'
 import { MealLabel } from '@/components/planner/MealLabel'
 import { PlannerSlot } from '@/components/planner/PlannerSlot'
@@ -32,11 +33,14 @@ export const MobilePlanner = () => {
         <h2 className="text-2xl font-semibold tracking-tight">
           {day.fullName} {day.date}
         </h2>
-        <RemoveZone>
-          <span className="text-muted-foreground">
-            {plannedCount} of {MEALS.length} planned
-          </span>
-        </RemoveZone>
+        <div className="flex items-center gap-2">
+          <RemoveZone>
+            <span className="text-muted-foreground">
+              {plannedCount} of {MEALS.length} planned
+            </span>
+          </RemoveZone>
+          <ExportButton className="sm:hidden" />
+        </div>
       </div>
 
       {MEALS.map((meal) => (

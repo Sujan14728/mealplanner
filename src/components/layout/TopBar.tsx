@@ -7,6 +7,7 @@ import {
   UtensilsCrossed,
 } from 'lucide-react'
 
+import { ExportButton } from '@/components/export/ExportButton'
 import { ThemeToggle } from '@/components/layout/ThemeToggle'
 import { UndoButton } from '@/components/layout/UndoButton'
 import { Badge } from '@/components/ui/badge'
@@ -67,6 +68,7 @@ export const TopBar = () => {
 
       <div className="flex items-center gap-2">
         <UndoButton />
+        <ExportButton className="hidden sm:inline-flex" />
         <ThemeToggle />
         <div className="hidden items-center gap-2 lg:flex">
           <Button

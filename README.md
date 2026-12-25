@@ -22,6 +22,7 @@ Add `?fail=1` to the URL to see the error state of the recipe loader.
 - **Weekly plan:** 7 days by 3 meals. Add, replace, move (swap if the slot is taken) and remove.
 - **Drag and drop or not:** every drag has an alternative. Drag a recipe card or a planned meal with the mouse or by touch; use the keyboard (Space, arrow keys, Space); or use the Add button and the ⋯ menu on each planned meal.
 - **Undo:** button, Ctrl/Cmd+Z, and an Undo action on every toast. Up to 50 steps.
+- **PDF export:** the PDF button saves the visible week as a one-page landscape A4 sheet (days across, breakfast, lunch and dinner down) to print or share. It is drawn with jsPDF, loaded only when you click, so it looks the same in any browser or theme and has no browser header or footer.
 - **Shopping list:** built from the plan, so it updates on every change, including undo. Identical ingredients are combined, units are converted (g and kg, ml and l, tsp and tbsp), items can be ticked off, hidden once ticked, and copied as text.
 - **Add a recipe:** form with ingredient rows you can add and remove, and field-level validation. New recipes appear in the list straight away.
 - **States:** loading skeletons, an error with retry, and empty states for no recipes, no search results, an empty shopping list and a finished one.
