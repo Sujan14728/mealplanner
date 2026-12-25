@@ -6,7 +6,7 @@ export const useAddToPlan = () => {
   const { isDesktop, closePanel } = useWorkspace()
 
   return (recipeId: string) => {
-    placeRecipe(recipeId)
-    if (!isDesktop) closePanel()
+    const placed = placeRecipe(recipeId)
+    if (placed && !isDesktop) closePanel()
   }
 }

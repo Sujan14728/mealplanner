@@ -63,7 +63,7 @@ export const PlanProvider = ({ children }: { children: ReactNode }) => {
     return (id && lookup(id)?.title) || 'Recipe'
   }
 
-  const targetSlot = chosenSlot ?? firstEmptySlot(plan, slots, selectedDay) ?? slots[0].key
+  const targetSlot = chosenSlot ?? firstEmptySlot(plan, slots, selectedDay)
 
   const runUndo = useCallback((label: string) => {
     dispatch({ type: 'undo' })
@@ -97,13 +97,21 @@ export const PlanProvider = ({ children }: { children: ReactNode }) => {
     setSelectedDay(dateOf(slot))
   }
 
-  const placeRecipe = (recipeId: string, slot: SlotKey = targetSlot) => {
+  const placeRecipe = (recipeId: string, slot: SlotKey | null = targetSlot) => {
+    if (!slot) {
+      toast.dismiss()
+      toast('Every meal this week is planned', {
+        description: 'Remove a meal, or use “Replace recipe” in its menu.',
+      })
+      return false
+    }
+
     const title = lookup(recipeId)?.title ?? 'Recipe'
     if (plan[slot] === recipeId) {
       toast.dismiss()
       toast(`${title} is already planned for ${describeSlot(slot)}`)
       setChosenSlot(null)
-      return
+      return true
     }
     const label = plan[slot]
       ? `Replaced ${titleAt(slot)} with ${title}`
@@ -111,6 +119,7 @@ export const PlanProvider = ({ children }: { children: ReactNode }) => {
     apply({ type: 'place', slot, recipeId }, label)
     setChosenSlot(null)
     setSelectedDay(dateOf(slot))
+    return true
   }
 
   const moveRecipe = (from: SlotKey, to: SlotKey) => {

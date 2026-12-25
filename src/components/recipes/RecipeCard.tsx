@@ -55,7 +55,7 @@ export const RecipeCard = ({ recipe, onSelect }: RecipeCardProps) => {
         <CardAction>
           <Button
             className="h-10 px-4"
-            aria-label={`Add ${recipe.title} to ${describeSlot(targetSlot)}`}
+            aria-label={`Add ${recipe.title} to ${targetSlot ? describeSlot(targetSlot) : 'the plan'}`}
             onClick={() => addToPlan(recipe.id)}
           >
             Add
