@@ -2,14 +2,9 @@ import { ChevronLeft } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
-import { SlotSelect } from '@/components/planner/SlotSelect'
-import { useAddToPlan } from '@/hooks/useAddToPlan'
-import { usePlan } from '@/hooks/usePlan'
 import { capitalize, formatMinutes, formatQuantity } from '@/lib/format'
-import { describeSlot } from '@/lib/week'
 import type { Recipe } from '@/schemas/recipe'
 
 type RecipeDetailsProps = {
@@ -18,9 +13,6 @@ type RecipeDetailsProps = {
 }
 
 export const RecipeDetails = ({ recipe, onBack }: RecipeDetailsProps) => {
-  const addToPlan = useAddToPlan()
-  const { targetSlot } = usePlan()
-
   return (
     <>
       <div className="border-b p-2">
@@ -85,19 +77,6 @@ export const RecipeDetails = ({ recipe, onBack }: RecipeDetailsProps) => {
           </section>
         </div>
       </ScrollArea>
-
-      <div className="bg-background space-y-3 border-t p-4">
-        <div className="flex items-end gap-3">
-          <div className="flex-1 space-y-1.5">
-            <Label htmlFor="slot-select">Slot</Label>
-            <SlotSelect id="slot-select" />
-          </div>
-        </div>
-
-        <Button className="h-12 w-full text-base" onClick={() => addToPlan(recipe.id)}>
-          Add to {describeSlot(targetSlot)}
-        </Button>
-      </div>
     </>
   )
 }

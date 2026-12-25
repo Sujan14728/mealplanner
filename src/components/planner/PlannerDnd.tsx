@@ -49,7 +49,10 @@ export const PlannerDnd = ({ children }: { children: ReactNode }) => {
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 8 } }),
     useSensor(TouchSensor, { activationConstraint: { delay: 250, tolerance: 5 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: keyboardCoordinateGetter }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: keyboardCoordinateGetter,
+      keyboardCodes: { start: ['Space'], cancel: ['Escape'], end: ['Space', 'Enter'] },
+    }),
   )
 
   const handleDragStart = ({ active }: DragStartEvent) => {

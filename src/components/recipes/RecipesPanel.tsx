@@ -28,10 +28,9 @@ import {
 } from '@/lib/recipeQuery'
 
 export const RecipesPanel = () => {
-  const { openNewRecipe: onNewRecipe } = useWorkspace()
+  const { openNewRecipe: onNewRecipe, selectedRecipeId: selectedId, selectRecipe } = useWorkspace()
   const recipesState = useRecipesContext()
   const [query, setQuery] = useState<RecipeQuery>(DEFAULT_QUERY)
-  const [selectedId, setSelectedId] = useState<string | null>(null)
 
   const updateQuery = (changes: Partial<RecipeQuery>) =>
     setQuery((current) => ({ ...current, ...changes }))
@@ -42,7 +41,7 @@ export const RecipesPanel = () => {
   const selected = allRecipes.find((recipe) => recipe.id === selectedId)
 
   if (selected) {
-    return <RecipeDetails recipe={selected} onBack={() => setSelectedId(null)} />
+    return <RecipeDetails recipe={selected} onBack={() => selectRecipe(null)} />
   }
 
   const results = queryRecipes(allRecipes, query)
@@ -98,7 +97,7 @@ export const RecipesPanel = () => {
       <ul className="space-y-3">
         {results.map((recipe) => (
           <li key={recipe.id}>
-            <RecipeCard recipe={recipe} onSelect={() => setSelectedId(recipe.id)} />
+            <RecipeCard recipe={recipe} onSelect={() => selectRecipe(recipe.id)} />
           </li>
         ))}
       </ul>

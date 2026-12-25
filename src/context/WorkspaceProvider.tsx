@@ -7,6 +7,7 @@ import type { PanelId } from '@/types/workspace'
 export const WorkspaceProvider = ({ children }: { children: ReactNode }) => {
   const [panel, setPanelState] = useState<PanelId | null>(null)
   const [newRecipeOpen, setNewRecipeOpenState] = useState(false)
+  const [selectedRecipeId, setSelectedRecipeId] = useState<string | null>(null)
   const isDesktop = useMediaQuery('(min-width: 1024px)')
   const openerRef = useRef<HTMLElement | null>(null)
 
@@ -22,24 +23,35 @@ export const WorkspaceProvider = ({ children }: { children: ReactNode }) => {
     requestAnimationFrame(() => target?.focus())
   }
 
+  const showPanel = (next: PanelId | null) => {
+    setPanelState(next)
+    if (next !== 'recipes') setSelectedRecipeId(null)
+  }
+
   const setPanel = (next: PanelId | null) => {
     if (next) rememberOpener()
-    setPanelState(next)
+    showPanel(next)
   }
 
   const togglePanel = (next: PanelId) => {
     if (panel !== next) rememberOpener()
-    setPanelState((current) => (current === next ? null : next))
+    showPanel(panel === next ? null : next)
   }
 
   const closePanel = () => {
-    setPanelState(null)
+    showPanel(null)
     restoreFocus()
+  }
+
+  const openRecipeDetails = (id: string) => {
+    rememberOpener()
+    setPanelState('recipes')
+    setSelectedRecipeId(id)
   }
 
   const openNewRecipe = () => {
     rememberOpener()
-    if (!isDesktop) setPanelState(null)
+    if (!isDesktop) showPanel(null)
     setNewRecipeOpenState(true)
   }
 
@@ -54,6 +66,9 @@ export const WorkspaceProvider = ({ children }: { children: ReactNode }) => {
         panel,
         isDesktop,
         newRecipeOpen,
+        selectedRecipeId,
+        selectRecipe: setSelectedRecipeId,
+        openRecipeDetails,
         setPanel,
         togglePanel,
         closePanel,

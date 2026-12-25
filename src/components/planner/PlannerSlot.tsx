@@ -1,5 +1,5 @@
 import { useDraggable, useDroppable } from '@dnd-kit/core'
-import { ArrowDownToLine, Ellipsis, MoveRight, Plus, Replace, Trash2 } from 'lucide-react'
+import { ArrowDownToLine, Ellipsis, Info, MoveRight, Plus, Replace, Trash2 } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import {
@@ -39,7 +39,7 @@ export const PlannerSlot = ({ slot }: { slot: SlotKey }) => {
     cancelMove,
     dropOn,
   } = usePlan()
-  const { panel, setPanel } = useWorkspace()
+  const { panel, setPanel, selectRecipe, openRecipeDetails } = useWorkspace()
   const lookup = useRecipeLookup()
   const { status } = useRecipesContext()
 
@@ -69,6 +69,7 @@ export const PlannerSlot = ({ slot }: { slot: SlotKey }) => {
 
   const openRecipes = () => {
     chooseTarget(slot)
+    selectRecipe(null)
     setPanel('recipes')
   }
 
@@ -161,6 +162,7 @@ export const PlannerSlot = ({ slot }: { slot: SlotKey }) => {
           isOver && !isDragging && overClasses,
           isDragging && 'opacity-40',
         )}
+        onClick={() => openRecipeDetails(recipeId)}
       >
         {content}
         <span className="sr-only">, {label}</span>
@@ -178,6 +180,10 @@ export const PlannerSlot = ({ slot }: { slot: SlotKey }) => {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-48">
+          <DropdownMenuItem onSelect={() => openRecipeDetails(recipeId)}>
+            <Info />
+            View details
+          </DropdownMenuItem>
           <DropdownMenuItem onSelect={openRecipes}>
             <Replace />
             Replace recipe

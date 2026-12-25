@@ -21,6 +21,7 @@ Add `?fail=1` to the URL to see the error state of the recipe loader.
 - **Recipes:** loaded like an API call (short delay, `fetch`, validation). Search by name or ingredient. Filters (meal, diet, cooking time) sit behind a filter button next to the search and apply when you press Apply. Sort by name, time or difficulty from the list header.
 - **Weekly plan:** 7 days by 3 meals. Add, replace, move (swap if the slot is taken) and remove.
 - **Drag and drop or not:** every drag has an alternative. Drag a recipe card or a planned meal with the mouse or by touch; use the keyboard (Space, arrow keys, Space); or use the Add button and the ⋯ menu on each planned meal.
+- **Recipe details from the plan:** click or tap a planned meal (or choose View details in its ⋯ menu) to see its ingredients in the recipes panel. Dragging still works because a drag only starts after the pointer moves.
 - **Undo:** button, Ctrl/Cmd+Z, and an Undo action on every toast. Up to 50 steps.
 - **PDF export:** the PDF button saves the visible week as a one-page landscape A4 sheet (days across, breakfast, lunch and dinner down) to print or share. It is drawn with jsPDF, loaded only when you click, so it looks the same in any browser or theme and has no browser header or footer.
 - **Shopping list:** built from the plan, so it updates on every change, including undo. Identical ingredients are combined, units are converted (g and kg, ml and l, tsp and tbsp), items can be ticked off, hidden once ticked, and copied as text.
@@ -33,7 +34,7 @@ Add `?fail=1` to the URL to see the error state of the recipe loader.
 
 **The week is always on screen.** Planning is the main task, and a recipe list that covers the plan would hide what you are filling. On desktop the recipes and shopping list open in a panel that pushes the planner aside instead of covering it. On mobile there is no room for both, so the same content opens as a bottom sheet and the planner shows one day at a time with a day strip.
 
-**Adding is quick and confirmed.** Tap an empty slot and the recipes open aimed at it (the slot is highlighted). Or just press Add and the recipe goes to the first empty slot, then the next one after that, so filling a day is a few taps. A toast says exactly where it went, with Undo. The recipe details view also has a slot dropdown for a specific slot.
+**Adding is quick and confirmed.** Tap an empty slot and the recipes open aimed at it (the slot is highlighted). Or just press Add and the recipe goes to the first empty slot, then the next one after that, so filling a day is a few taps. A toast says exactly where it went, with Undo. The recipe details view is read-only, with no add controls.
 
 **Mistakes are cheap, not blocked.** There are no confirmation dialogs. Every change can be undone, and the Undo button names the change it would undo.
 
@@ -81,7 +82,6 @@ public/recipes.json
 - **Mobile:** recipes cannot be dragged out of the bottom sheet, because it covers the planner. Tap Add instead.
 - **A recipe can go in any slot,** for example a breakfast recipe at dinner, with no warning.
 - **Shopping list matching is by exact name,** so "tomato" and "tomatoes" are separate rows. Row amounts can still grow after you tick a row.
-- **Recipe details cannot be opened from a planner slot,** only from the recipe list.
 - **No duplicate-title check** when adding a recipe.
 - **Two browser tabs can overwrite each other,** because there is no cross-tab sync.
 
@@ -91,7 +91,7 @@ public/recipes.json
 - A "copy this week to next week" action.
 - Redo, and undo for shopping ticks and recipes.
 - Ingredient name normalisation (plurals, synonyms) and a pantry list to subtract from the shopping list.
-- Open recipe details from a planner slot, and warn when a recipe does not fit the meal.
+- Warn when a recipe does not fit the meal.
 - Edit and delete custom recipes, with a duplicate check.
 - A real backend, so plans survive across devices and can be shared.
 - A test with real screen readers and people, and more checks on real phones.

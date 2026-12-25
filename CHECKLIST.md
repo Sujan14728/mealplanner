@@ -89,7 +89,7 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 
 ## Added during Step 3
 
-- [ ] Open recipe details from a planner slot
+- [x] Open recipe details from a planner slot (click, tap, Enter, or View details in the ⋯ menu)
 - [ ] Empty-week hint in the planner
 - [x] Week switcher: plan any week. Slots are keyed by date (`2026-12-25-dinner`), the shopping list and checked items are per visible week
 - [ ] Warn when a recipe's meal type does not match the slot (currently allowed)
