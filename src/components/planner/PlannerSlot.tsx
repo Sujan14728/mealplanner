@@ -9,8 +9,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { Skeleton } from '@/components/ui/skeleton'
 import { usePlan } from '@/hooks/usePlan'
 import { useRecipeLookup } from '@/hooks/useRecipeLookup'
+import { useRecipesContext } from '@/hooks/useRecipesContext'
 import { useWorkspace } from '@/hooks/useWorkspace'
 import { dragSlotId, dropSlotId, type DragData, type DropData } from '@/lib/dnd'
 import { formatMinutes, formatServings } from '@/lib/format'
@@ -39,6 +41,7 @@ export const PlannerSlot = ({ slot }: { slot: SlotKey }) => {
   } = usePlan()
   const { panel, setPanel } = useWorkspace()
   const lookup = useRecipeLookup()
+  const { status } = useRecipesContext()
 
   const recipeId = plan[slot]
   const recipe = recipeId ? lookup(recipeId) : undefined
@@ -86,6 +89,25 @@ export const PlannerSlot = ({ slot }: { slot: SlotKey }) => {
         {isMoving ? <ArrowDownToLine aria-hidden="true" /> : <Plus aria-hidden="true" />}
         {isMoving ? 'Move here' : 'Add'}
       </Button>
+    )
+  }
+
+  if (status === 'loading') {
+    return (
+      <div
+        aria-hidden="true"
+        className={cn(
+          filledClasses,
+          surface,
+          'flex min-h-24 flex-col justify-between border px-2.5 py-2.5 shadow-none',
+        )}
+      >
+        <div className="space-y-1.5">
+          <Skeleton className="bg-foreground/10 h-3.5 w-3/4" />
+          <Skeleton className="bg-foreground/10 h-3.5 w-1/2" />
+        </div>
+        <Skeleton className="bg-foreground/10 h-3 w-2/3" />
+      </div>
     )
   }
 

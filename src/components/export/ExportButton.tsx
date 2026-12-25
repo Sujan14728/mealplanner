@@ -5,12 +5,14 @@ import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { usePlan } from '@/hooks/usePlan'
 import { useRecipeLookup } from '@/hooks/useRecipeLookup'
+import { useRecipesContext } from '@/hooks/useRecipesContext'
 import { cn } from '@/lib/utils'
 import { downloadWeekPdf, planCell } from '@/lib/weekPdf'
 
 export const ExportButton = ({ className }: { className?: string }) => {
   const { days, plan, plannedCount, slots, weekLabel, weekStart } = usePlan()
   const lookup = useRecipeLookup()
+  const { status } = useRecipesContext()
   const [busy, setBusy] = useState(false)
 
   const exportPdf = async () => {
@@ -38,7 +40,7 @@ export const ExportButton = ({ className }: { className?: string }) => {
       className={cn('h-10 px-3', className)}
       aria-label="Download week as PDF"
       title="Download this week's plan as a printable PDF"
-      disabled={busy}
+      disabled={busy || status === 'loading'}
       onClick={exportPdf}
     >
       <FileDown />

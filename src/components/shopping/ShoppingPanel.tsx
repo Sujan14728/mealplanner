@@ -6,7 +6,9 @@ import { Button } from '@/components/ui/button'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { Progress } from '@/components/ui/progress'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import { Skeleton } from '@/components/ui/skeleton'
 import { usePlan } from '@/hooks/usePlan'
+import { useRecipesContext } from '@/hooks/useRecipesContext'
 import { useShopping } from '@/hooks/useShopping'
 import { useWorkspace } from '@/hooks/useWorkspace'
 
@@ -15,6 +17,24 @@ export const ShoppingPanel = () => {
   const { setPanel } = useWorkspace()
   const { groups, itemCount, checkedCount, checked, toggleItem, copyList } = useShopping()
   const [hideChecked, setHideChecked] = useState(false)
+  const { status } = useRecipesContext()
+
+  if (status === 'loading' && plannedCount > 0) {
+    return (
+      <div className="space-y-4 p-4" aria-busy="true">
+        <p className="sr-only" role="status">
+          Loading your shopping list
+        </p>
+        <Skeleton className="h-6 w-24" />
+        <Skeleton className="h-4 w-48" />
+        <div className="space-y-3 pt-2">
+          {Array.from({ length: 6 }, (_, index) => (
+            <Skeleton key={index} className="h-10 w-full" />
+          ))}
+        </div>
+      </div>
+    )
+  }
 
   if (itemCount === 0) {
     return (

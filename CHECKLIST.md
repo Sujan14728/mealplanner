@@ -101,6 +101,7 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 - [x] Look at both themes in the browser (checked with screenshots)
 - [x] Check the top bar at 320 and 360 px wide (brand icon hides below 380 px)
 
+- [x] Loading skeletons for planned meals and the shopping list while recipes load (no "Recipe unavailable" flash on reload); PDF button waits too
 - [x] Export the visible week as a printable PDF (jsPDF, landscape A4, schedule only)
 
 ## Added during Step 10 (accessibility pass, all fixed)
