@@ -14,12 +14,11 @@ import { RemoveZone } from '@/components/planner/RemoveZone'
 import { NewRecipeDialog } from '@/components/recipes/NewRecipeDialog'
 import { usePlan } from '@/hooks/usePlan'
 import { useWorkspace } from '@/hooks/useWorkspace'
-import { ALL_SLOTS } from '@/lib/week'
 import { PANEL_TITLES } from '@/types/workspace'
 
 const App = () => {
   const { panel, isDesktop, closePanel } = useWorkspace()
-  const { plannedCount } = usePlan()
+  const { plannedCount, slots, isCurrentWeek, weekLabel } = usePlan()
 
   return (
     <MotionConfig reducedMotion="user">
@@ -43,10 +42,12 @@ const App = () => {
               {isDesktop ? (
                 <>
                   <div className="mb-4 flex items-baseline justify-between">
-                    <h2 className="text-2xl font-semibold tracking-tight">This week’s plan</h2>
+                    <h2 className="text-2xl font-semibold tracking-tight">
+                      {isCurrentWeek ? 'This week’s plan' : `Plan for ${weekLabel}`}
+                    </h2>
                     <RemoveZone>
                       <span className="text-muted-foreground">
-                        {plannedCount} of {ALL_SLOTS.length} meals planned
+                        {plannedCount} of {slots.length} meals planned
                       </span>
                     </RemoveZone>
                   </div>

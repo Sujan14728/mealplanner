@@ -6,7 +6,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { usePlan } from '@/hooks/usePlan'
-import { ALL_SLOTS, describeSlot, type SlotKey } from '@/lib/week'
+import { describeSlot, type SlotKey } from '@/lib/week'
 import { cn } from '@/lib/utils'
 
 type SlotSelectProps = {
@@ -15,7 +15,7 @@ type SlotSelectProps = {
 }
 
 export const SlotSelect = ({ id, className }: SlotSelectProps) => {
-  const { plan, targetSlot, chooseTarget } = usePlan()
+  const { plan, slots, targetSlot, chooseTarget } = usePlan()
 
   return (
     <Select value={targetSlot} onValueChange={(value) => chooseTarget(value as SlotKey)}>
@@ -23,7 +23,7 @@ export const SlotSelect = ({ id, className }: SlotSelectProps) => {
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
-        {ALL_SLOTS.map((slot) => (
+        {slots.map((slot) => (
           <SelectItem key={slot.key} value={slot.key}>
             {describeSlot(slot.key)}
             {plan[slot.key] && ' (replaces)'}

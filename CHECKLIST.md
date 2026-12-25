@@ -91,7 +91,7 @@ Legend: [x] done, [~] layout only (fake data, no logic), [ ] not started
 
 - [ ] Open recipe details from a planner slot
 - [ ] Empty-week hint in the planner
-- [ ] Week switcher and "This week" button are still static
+- [x] Week switcher: plan any week. Slots are keyed by date (`2026-12-25-dinner`), the shopping list and checked items are per visible week
 - [ ] Warn when a recipe's meal type does not match the slot (currently allowed)
 - [~] Test dragging by hand (keyboard drag, escape and undo verified in a real browser; mouse drag and touch still to try by hand)
 - [ ] Mobile: recipes cannot be dragged out of the sheet (tap Add is the path)

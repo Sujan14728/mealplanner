@@ -13,9 +13,11 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useShopping } from '@/hooks/useShopping'
 import { useWorkspace } from '@/hooks/useWorkspace'
+import { usePlan } from '@/hooks/usePlan'
 
 export const TopBar = () => {
   const { remainingCount } = useShopping()
+  const { weekLabel, isCurrentWeek, showPreviousWeek, showNextWeek, showThisWeek } = usePlan()
   const {
     panel: activePanel,
     togglePanel: onTogglePanel,
@@ -32,16 +34,33 @@ export const TopBar = () => {
       </div>
 
       <div className="flex items-center gap-2">
-        <Button variant="outline" size="icon" className="size-10" aria-label="Previous week">
+        <Button
+          variant="outline"
+          size="icon"
+          className="size-10"
+          aria-label="Previous week"
+          onClick={showPreviousWeek}
+        >
           <ChevronLeft />
         </Button>
         <span className="min-w-24 text-center text-xs font-medium whitespace-nowrap tabular-nums sm:min-w-32 sm:text-sm">
-          21 – 27 Dec 2026
+          {weekLabel}
         </span>
-        <Button variant="outline" size="icon" className="size-10" aria-label="Next week">
+        <Button
+          variant="outline"
+          size="icon"
+          className="size-10"
+          aria-label="Next week"
+          onClick={showNextWeek}
+        >
           <ChevronRight />
         </Button>
-        <Button variant="outline" className="hidden h-10 px-3 sm:inline-flex">
+        <Button
+          variant="outline"
+          className="hidden h-10 px-3 sm:inline-flex"
+          disabled={isCurrentWeek}
+          onClick={showThisWeek}
+        >
           This week
         </Button>
       </div>

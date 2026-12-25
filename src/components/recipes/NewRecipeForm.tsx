@@ -52,7 +52,8 @@ export const NewRecipeForm = ({ onClose }: { onClose: () => void }) => {
   } = useForm<RecipeFormValues>({
     resolver: zodResolver(recipeFormSchema),
     defaultValues: DEFAULT_RECIPE_FORM,
-    mode: 'onTouched',
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
   })
 
   const { fields, append, remove } = useFieldArray({ control, name: 'ingredients' })

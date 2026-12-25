@@ -16,8 +16,7 @@ import { dragSlotId, dropSlotId, type DragData, type DropData } from '@/lib/dnd'
 import { formatMinutes, formatServings } from '@/lib/format'
 import { MEAL_STYLES } from '@/lib/mealStyles'
 import { cn } from '@/lib/utils'
-import { describeSlot, type SlotKey } from '@/lib/week'
-import type { MealType } from '@/schemas/recipe'
+import { describeSlot, mealOf, type SlotKey } from '@/lib/week'
 
 const emptyClasses =
   'text-muted-foreground hover:border-ring h-auto min-h-24 w-full flex-col rounded-xl border-2 border-dashed bg-transparent'
@@ -44,7 +43,7 @@ export const PlannerSlot = ({ slot }: { slot: SlotKey }) => {
   const recipeId = plan[slot]
   const recipe = recipeId ? lookup(recipeId) : undefined
   const label = describeSlot(slot)
-  const surface = MEAL_STYLES[slot.split('-')[1] as MealType].surface
+  const surface = MEAL_STYLES[mealOf(slot)].surface
   const title = recipe?.title ?? 'Recipe unavailable'
   const isMoving = movingFrom !== null
   const isTarget = panel === 'recipes' && slot === targetSlot && !isMoving

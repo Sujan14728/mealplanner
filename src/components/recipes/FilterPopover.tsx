@@ -40,12 +40,19 @@ export const FilterPopover = ({ query, disabled, onApply }: FilterPopoverProps) 
       <PopoverTrigger asChild>
         <Button
           variant={activeCount > 0 ? 'secondary' : 'outline'}
-          className="h-10 gap-1.5 px-3"
+          className="relative size-10 p-0"
           aria-label={activeCount > 0 ? `Filters, ${activeCount} active` : 'Filters'}
           disabled={disabled}
         >
           <SlidersHorizontal />
-          {activeCount > 0 && <Badge className="tabular-nums">{activeCount}</Badge>}
+          {activeCount > 0 && (
+            <Badge
+              className="ring-background absolute -top-1.5 -right-1.5 h-5 min-w-5 justify-center px-1 tabular-nums ring-2"
+              aria-hidden="true"
+            >
+              {activeCount}
+            </Badge>
+          )}
         </Button>
       </PopoverTrigger>
 

@@ -3,24 +3,24 @@ import { MealLabel } from '@/components/planner/MealLabel'
 import { PlannerSlot } from '@/components/planner/PlannerSlot'
 import { Button } from '@/components/ui/button'
 import { usePlan } from '@/hooks/usePlan'
-import { DAYS, MEALS, slotKey } from '@/lib/week'
+import { MEALS, slotKey } from '@/lib/week'
 
 export const MobilePlanner = () => {
-  const { plan, selectedDay, setSelectedDay } = usePlan()
+  const { plan, days, selectedDay, setSelectedDay } = usePlan()
 
-  const day = DAYS.find((d) => d.name === selectedDay) ?? DAYS[0]
-  const plannedCount = MEALS.filter((meal) => plan[slotKey(day.name, meal)]).length
+  const day = days.find((d) => d.key === selectedDay) ?? days[0]
+  const plannedCount = MEALS.filter((meal) => plan[slotKey(day.key, meal)]).length
 
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-7 gap-1">
-        {DAYS.map((d) => (
+        {days.map((d) => (
           <Button
-            key={d.name}
-            variant={d.name === selectedDay ? 'default' : 'outline'}
-            aria-pressed={d.name === selectedDay}
+            key={d.key}
+            variant={d.key === selectedDay ? 'default' : 'outline'}
+            aria-pressed={d.key === selectedDay}
             className="h-16 flex-col gap-0.5 px-0"
-            onClick={() => setSelectedDay(d.name)}
+            onClick={() => setSelectedDay(d.key)}
           >
             <span className="text-xs">{d.name}</span>
             <span className="text-base font-bold tabular-nums">{d.date}</span>
@@ -44,7 +44,7 @@ export const MobilePlanner = () => {
           <h3>
             <MealLabel meal={meal} />
           </h3>
-          <PlannerSlot slot={slotKey(day.name, meal)} />
+          <PlannerSlot slot={slotKey(day.key, meal)} />
         </section>
       ))}
     </div>

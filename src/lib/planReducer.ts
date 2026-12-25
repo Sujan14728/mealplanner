@@ -1,6 +1,6 @@
-import { ALL_SLOTS, type DayName, type SlotKey } from '@/lib/week'
+import type { DateKey, SlotKey, WeekSlot } from '@/lib/week'
 
-export type PlanState = Partial<Record<SlotKey, string>>
+export type PlanState = { [slot: SlotKey]: string | undefined }
 
 export type PlanAction =
   | { type: 'place'; slot: SlotKey; recipeId: string }
@@ -24,7 +24,7 @@ export const planReducer = (state: PlanState, action: PlanAction): PlanState => 
       if (!moving || action.from === action.to) return state
 
       const displaced = state[action.to]
-      const next = { ...state, [action.to]: moving }
+      const next: PlanState = { ...state, [action.to]: moving }
       if (displaced) {
         next[action.from] = displaced
       } else {
@@ -35,12 +35,16 @@ export const planReducer = (state: PlanState, action: PlanAction): PlanState => 
   }
 }
 
-export const countPlanned = (plan: PlanState) => Object.keys(plan).length
+export const countPlanned = (plan: PlanState, slots: WeekSlot[]) =>
+  slots.filter((slot) => plan[slot.key]).length
 
-export const firstEmptySlot = (plan: PlanState, startDay: DayName) => {
-  const start = ALL_SLOTS.findIndex((slot) => slot.day === startDay)
-  for (let i = 0; i < ALL_SLOTS.length; i++) {
-    const slot = ALL_SLOTS[(start + i) % ALL_SLOTS.length]
+export const firstEmptySlot = (plan: PlanState, slots: WeekSlot[], startDay: DateKey) => {
+  const start = Math.max(
+    0,
+    slots.findIndex((slot) => slot.day === startDay),
+  )
+  for (let i = 0; i < slots.length; i++) {
+    const slot = slots[(start + i) % slots.length]
     if (!plan[slot.key]) return slot.key
   }
   return null

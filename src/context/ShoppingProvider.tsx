@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
 
 import { ShoppingContext } from '@/context/shoppingContext'
@@ -9,25 +9,36 @@ import { loadStored, saveStored } from '@/lib/storage'
 import { storedCheckedSchema } from '@/schemas/stored'
 
 export const ShoppingProvider = ({ children }: { children: ReactNode }) => {
-  const { plan } = usePlan()
+  const { plan, slots, weekStart } = usePlan()
   const lookup = useRecipeLookup()
-  const [checked, setChecked] = useState<Set<string>>(
+  const [allChecked, setAllChecked] = useState<Set<string>>(
     () => new Set(loadStored('checked', storedCheckedSchema, [])),
   )
 
   useEffect(() => {
-    saveStored('checked', [...checked])
-  }, [checked])
+    saveStored('checked', [...allChecked])
+  }, [allChecked])
 
-  const groups = buildShoppingList(plan, lookup)
+  const groups = buildShoppingList(plan, slots, lookup)
+  const prefix = `${weekStart}:`
+  const checked = useMemo(
+    () =>
+      new Set(
+        [...allChecked]
+          .filter((key) => key.startsWith(prefix))
+          .map((key) => key.slice(prefix.length)),
+      ),
+    [allChecked, prefix],
+  )
   const items = groups.flatMap((group) => group.items)
   const checkedCount = items.filter((item) => checked.has(item.id)).length
 
   const toggleItem = (id: string) => {
-    setChecked((current) => {
+    setAllChecked((current) => {
       const next = new Set(current)
-      if (next.has(id)) next.delete(id)
-      else next.add(id)
+      const key = prefix + id
+      if (next.has(key)) next.delete(key)
+      else next.add(key)
       return next
     })
   }

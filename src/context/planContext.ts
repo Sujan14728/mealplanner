@@ -1,13 +1,21 @@
 import { createContext } from 'react'
 
 import type { PlanState } from '@/lib/planReducer'
-import type { DayName, SlotKey } from '@/lib/week'
+import type { DateKey, Day, SlotKey, WeekSlot } from '@/lib/week'
 
 export type PlanContextValue = {
   plan: PlanState
   plannedCount: number
-  selectedDay: DayName
-  setSelectedDay: (day: DayName) => void
+  days: Day[]
+  slots: WeekSlot[]
+  weekStart: DateKey
+  weekLabel: string
+  isCurrentWeek: boolean
+  showPreviousWeek: () => void
+  showNextWeek: () => void
+  showThisWeek: () => void
+  selectedDay: DateKey
+  setSelectedDay: (day: DateKey) => void
   targetSlot: SlotKey
   chooseTarget: (slot: SlotKey) => void
   placeRecipe: (recipeId: string, slot?: SlotKey) => void

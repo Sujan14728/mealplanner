@@ -74,7 +74,7 @@ public/recipes.json
 ## What I did not complete
 
 - **No automated tests.** The pure functions (plan reducer, shopping merge, recipe query) are the first place I would add them. I checked them with throwaway scripts, and the UI with axe-core and keyboard scripts run in a browser.
-- **One week only.** The week switcher and "This week" button are decorative, and the dates are fixed.
+- **No limit on weeks, but no week copy.** You can plan any week with the arrows, but there is no "copy last week" action. Saved plans from before week navigation (keyed by day name) are dropped.
 - **No redo.** Undo only covers plan changes, not new recipes or ticked shopping items.
 - **Not tried by hand on a real device:** touch dragging. It was not tested with a real screen reader either.
 - **Mobile:** recipes cannot be dragged out of the bottom sheet, because it covers the planner. Tap Add instead.
@@ -87,7 +87,7 @@ public/recipes.json
 ## What I would do with more time
 
 - Tests: reducer and shopping-merge unit tests, a few component tests, and one end-to-end drag test.
-- Multiple weeks with their own plans, and a real week switcher.
+- A "copy this week to next week" action.
 - Redo, and undo for shopping ticks and recipes.
 - Ingredient name normalisation (plurals, synonyms) and a pantry list to subtract from the shopping list.
 - Open recipe details from a planner slot, and warn when a recipe does not fit the meal.

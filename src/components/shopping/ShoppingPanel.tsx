@@ -11,7 +11,7 @@ import { useShopping } from '@/hooks/useShopping'
 import { useWorkspace } from '@/hooks/useWorkspace'
 
 export const ShoppingPanel = () => {
-  const { plannedCount } = usePlan()
+  const { plannedCount, weekLabel } = usePlan()
   const { setPanel } = useWorkspace()
   const { groups, itemCount, checkedCount, checked, toggleItem, copyList } = useShopping()
   const [hideChecked, setHideChecked] = useState(false)
@@ -54,8 +54,8 @@ export const ShoppingPanel = () => {
             {itemCount} {itemCount === 1 ? 'item' : 'items'}
           </h3>
           <p className="text-muted-foreground text-sm">
-            From {plannedCount} planned {plannedCount === 1 ? 'meal' : 'meals'}. Same ingredients
-            are combined.
+            {weekLabel} · From {plannedCount} planned {plannedCount === 1 ? 'meal' : 'meals'}. Same
+            ingredients are combined.
           </p>
         </div>
 

@@ -1,6 +1,6 @@
 import { formatQuantity } from '@/lib/format'
 import type { PlanState } from '@/lib/planReducer'
-import { ALL_SLOTS } from '@/lib/week'
+import type { WeekSlot } from '@/lib/week'
 import type { Recipe, Unit } from '@/schemas/recipe'
 
 export type ShoppingItem = {
@@ -88,11 +88,12 @@ const buildNote = (entry: Entry) => {
 
 export const buildShoppingList = (
   plan: PlanState,
+  slots: WeekSlot[],
   getRecipe: (id: string) => Recipe | undefined,
 ): ShoppingGroupData[] => {
   const entries = new Map<string, Entry>()
 
-  for (const slot of ALL_SLOTS) {
+  for (const slot of slots) {
     const recipeId = plan[slot.key]
     const recipe = recipeId ? getRecipe(recipeId) : undefined
     if (!recipe) continue

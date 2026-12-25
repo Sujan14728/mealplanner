@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useReducer, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useReducer, useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
 
 import { PlanContext } from '@/context/planContext'
@@ -12,7 +12,18 @@ import {
 } from '@/lib/planReducer'
 import { loadStored, saveStored } from '@/lib/storage'
 import { storedPlanSchema } from '@/schemas/stored'
-import { ALL_SLOTS, dayOf, describeSlot, TODAY, type DayName, type SlotKey } from '@/lib/week'
+import {
+  addDays,
+  CURRENT_WEEK_START,
+  dateOf,
+  describeSlot,
+  describeWeek,
+  getWeek,
+  TODAY_KEY,
+  weekSlots,
+  type DateKey,
+  type SlotKey,
+} from '@/lib/week'
 
 const isTyping = (target: EventTarget | null) =>
   target instanceof HTMLElement &&
@@ -24,11 +35,21 @@ export const PlanProvider = ({ children }: { children: ReactNode }) => {
     present: loadStored('plan', storedPlanSchema, {}),
   }))
   const [chosenSlot, setChosenSlot] = useState<SlotKey | null>(null)
-  const [selectedDay, setSelectedDay] = useState<DayName>(TODAY)
+  const [weekStart, setWeekStart] = useState<DateKey>(CURRENT_WEEK_START)
+  const [selectedDay, setSelectedDay] = useState<DateKey>(TODAY_KEY)
   const [movingFrom, setMovingFrom] = useState<SlotKey | null>(null)
   const lookup = useRecipeLookup()
 
   const plan = history.present
+  const days = useMemo(() => getWeek(weekStart), [weekStart])
+  const slots = useMemo(() => weekSlots(days), [days])
+  const isCurrentWeek = weekStart === CURRENT_WEEK_START
+
+  const showWeek = (start: DateKey) => {
+    setWeekStart(start)
+    setChosenSlot(null)
+    setSelectedDay(TODAY_KEY >= start && TODAY_KEY <= addDays(start, 6) ? TODAY_KEY : start)
+  }
 
   useEffect(() => {
     saveStored('plan', plan)
@@ -42,7 +63,7 @@ export const PlanProvider = ({ children }: { children: ReactNode }) => {
     return (id && lookup(id)?.title) || 'Recipe'
   }
 
-  const targetSlot = chosenSlot ?? firstEmptySlot(plan, selectedDay) ?? ALL_SLOTS[0].key
+  const targetSlot = chosenSlot ?? firstEmptySlot(plan, slots, selectedDay) ?? slots[0].key
 
   const runUndo = useCallback((label: string) => {
     dispatch({ type: 'undo' })
@@ -73,17 +94,23 @@ export const PlanProvider = ({ children }: { children: ReactNode }) => {
 
   const chooseTarget = (slot: SlotKey) => {
     setChosenSlot(slot)
-    setSelectedDay(dayOf(slot))
+    setSelectedDay(dateOf(slot))
   }
 
   const placeRecipe = (recipeId: string, slot: SlotKey = targetSlot) => {
     const title = lookup(recipeId)?.title ?? 'Recipe'
+    if (plan[slot] === recipeId) {
+      toast.dismiss()
+      toast(`${title} is already planned for ${describeSlot(slot)}`)
+      setChosenSlot(null)
+      return
+    }
     const label = plan[slot]
       ? `Replaced ${titleAt(slot)} with ${title}`
       : `Added ${title} to ${describeSlot(slot)}`
     apply({ type: 'place', slot, recipeId }, label)
     setChosenSlot(null)
-    setSelectedDay(dayOf(slot))
+    setSelectedDay(dateOf(slot))
   }
 
   const moveRecipe = (from: SlotKey, to: SlotKey) => {
@@ -92,7 +119,7 @@ export const PlanProvider = ({ children }: { children: ReactNode }) => {
       ? `Swapped ${titleAt(from)} and ${titleAt(to)}`
       : `Moved ${titleAt(from)} to ${describeSlot(to)}`
     apply({ type: 'move', from, to }, label)
-    setSelectedDay(dayOf(to))
+    setSelectedDay(dateOf(to))
   }
 
   const removeRecipe = (slot: SlotKey) => {
@@ -112,7 +139,15 @@ export const PlanProvider = ({ children }: { children: ReactNode }) => {
     <PlanContext
       value={{
         plan,
-        plannedCount: countPlanned(plan),
+        plannedCount: countPlanned(plan, slots),
+        days,
+        slots,
+        weekStart,
+        weekLabel: describeWeek(days),
+        isCurrentWeek,
+        showPreviousWeek: () => showWeek(addDays(weekStart, -7)),
+        showNextWeek: () => showWeek(addDays(weekStart, 7)),
+        showThisWeek: () => showWeek(CURRENT_WEEK_START),
         selectedDay,
         setSelectedDay,
         targetSlot,
