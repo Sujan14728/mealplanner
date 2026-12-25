@@ -126,6 +126,8 @@ export const PlanProvider = ({ children }: { children: ReactNode }) => {
     apply({ type: 'remove', slot }, `Removed ${titleAt(slot)} from ${describeSlot(slot)}`)
   }
 
+  const purgeRecipe = (recipeId: string) => dispatch({ type: 'purge', recipeId })
+
   const startMove = (slot: SlotKey) => setMovingFrom(slot)
 
   const cancelMove = useCallback(() => setMovingFrom(null), [])
@@ -155,6 +157,7 @@ export const PlanProvider = ({ children }: { children: ReactNode }) => {
         placeRecipe,
         moveRecipe,
         removeRecipe,
+        purgeRecipe,
         movingFrom,
         startMove,
         cancelMove,

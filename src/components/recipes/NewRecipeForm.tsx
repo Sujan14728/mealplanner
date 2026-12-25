@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Plus, X } from 'lucide-react'
 import { Controller, useFieldArray, useForm } from 'react-hook-form'
@@ -20,9 +21,10 @@ import { useRecipesContext } from '@/hooks/useRecipesContext'
 import { useWorkspace } from '@/hooks/useWorkspace'
 import { capitalize } from '@/lib/format'
 import {
+  createRecipeFormSchema,
   DEFAULT_RECIPE_FORM,
   EMPTY_INGREDIENT,
-  recipeFormSchema,
+  toFormValues,
   toRecipe,
   type RecipeFormValues,
 } from '@/schemas/recipeForm'
@@ -35,14 +37,27 @@ import {
   type Diet,
   type Difficulty,
   type MealType,
+  type Recipe,
   type Unit,
 } from '@/schemas/recipe'
 
 const ROW_GRID = 'md:grid-cols-[minmax(0,2fr)_5rem_6rem_minmax(0,1.4fr)_2.5rem]'
 
-export const NewRecipeForm = ({ onClose }: { onClose: () => void }) => {
-  const { addRecipe } = useRecipesContext()
-  const { setPanel } = useWorkspace()
+type NewRecipeFormProps = { onClose: () => void; recipe?: Recipe }
+
+export const NewRecipeForm = ({ onClose, recipe }: NewRecipeFormProps) => {
+  const recipesState = useRecipesContext()
+  const { addRecipe, updateRecipe } = recipesState
+  const { setPanel, openRecipeDetails } = useWorkspace()
+
+  const takenTitles = useMemo(
+    () =>
+      recipesState.status === 'success'
+        ? recipesState.recipes.filter((item) => item.id !== recipe?.id).map((item) => item.title)
+        : [],
+    [recipesState, recipe?.id],
+  )
+  const schema = useMemo(() => createRecipeFormSchema(takenTitles), [takenTitles])
 
   const {
     register,
@@ -50,8 +65,8 @@ export const NewRecipeForm = ({ onClose }: { onClose: () => void }) => {
     handleSubmit,
     formState: { errors, isSubmitted },
   } = useForm<RecipeFormValues>({
-    resolver: zodResolver(recipeFormSchema),
-    defaultValues: DEFAULT_RECIPE_FORM,
+    resolver: zodResolver(schema),
+    defaultValues: recipe ? toFormValues(recipe) : DEFAULT_RECIPE_FORM,
     mode: 'onSubmit',
     reValidateMode: 'onChange',
   })
@@ -59,10 +74,19 @@ export const NewRecipeForm = ({ onClose }: { onClose: () => void }) => {
   const { fields, append, remove } = useFieldArray({ control, name: 'ingredients' })
 
   const onSubmit = (values: RecipeFormValues) => {
-    const recipe = toRecipe(values)
-    addRecipe(recipe)
+    if (recipe) {
+      const updated = toRecipe(values, recipe.id)
+      updateRecipe(updated)
+      onClose()
+      openRecipeDetails(updated.id)
+      toast.success(`Saved changes to “${updated.title}”`)
+      return
+    }
+
+    const created = toRecipe(values)
+    addRecipe(created)
     onClose()
-    toast.success(`Saved “${recipe.title}”`, {
+    toast.success(`Saved “${created.title}”`, {
       action: { label: 'Open recipes', onClick: () => setPanel('recipes') },
     })
   }
@@ -347,7 +371,7 @@ export const NewRecipeForm = ({ onClose }: { onClose: () => void }) => {
             Cancel
           </Button>
           <Button type="submit" className="h-10 px-5">
-            Save recipe
+            {recipe ? 'Save changes' : 'Save recipe'}
           </Button>
         </div>
       </div>

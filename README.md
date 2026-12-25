@@ -22,6 +22,7 @@ Add `?fail=1` to the URL to see the error state of the recipe loader.
 - **Weekly plan:** 7 days by 3 meals. Add, replace, move (swap if the slot is taken) and remove.
 - **Drag and drop or not:** every drag has an alternative. Drag a recipe card or a planned meal with the mouse or by touch; use the keyboard (Space, arrow keys, Space); or use the Add button and the ⋯ menu on each planned meal.
 - **Recipe details from the plan:** click or tap a planned meal (or choose View details in its ⋯ menu) to see its ingredients in the recipes panel. Dragging still works because a drag only starts after the pointer moves. The details also list where that recipe appears in the week you are viewing.
+- **Edit and delete your own recipes:** recipes you add show Edit and Delete on their details view. Edit reuses the add form, prefilled. Delete asks first in a dialog that says how many planned meals it will also be removed from. Titles must be unique, case-insensitive. Built-in recipes stay read-only.
 - **Undo:** button, Ctrl/Cmd+Z, and an Undo action on every toast. Up to 50 steps.
 - **PDF export:** the PDF button saves the visible week as a one-page landscape A4 sheet (days across, breakfast, lunch and dinner down) to print or share. It is drawn with jsPDF, loaded only when you click, so it looks the same in any browser or theme and has no browser header or footer.
 - **Shopping list:** built from the plan, so it updates on every change, including undo. Identical ingredients are combined, units are converted (g and kg, ml and l, tsp and tbsp), items can be ticked off, hidden once ticked, and copied as text.
@@ -82,7 +83,6 @@ public/recipes.json
 - **Mobile:** recipes cannot be dragged out of the bottom sheet, because it covers the planner. Tap Add instead.
 - **A recipe can go in any slot,** for example a breakfast recipe at dinner, with no warning.
 - **Shopping list matching is by exact name,** so "tomato" and "tomatoes" are separate rows. Row amounts can still grow after you tick a row.
-- **No duplicate-title check** when adding a recipe.
 - **Two browser tabs can overwrite each other,** because there is no cross-tab sync.
 
 ## What I would do with more time
@@ -92,6 +92,5 @@ public/recipes.json
 - Redo, and undo for shopping ticks and recipes.
 - Ingredient name normalisation (plurals, synonyms) and a pantry list to subtract from the shopping list.
 - Warn when a recipe does not fit the meal.
-- Edit and delete custom recipes, with a duplicate check.
 - A real backend, so plans survive across devices and can be shared.
 - A test with real screen readers and people, and more checks on real phones.

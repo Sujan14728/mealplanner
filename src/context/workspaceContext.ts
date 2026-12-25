@@ -6,6 +6,7 @@ export type WorkspaceContextValue = {
   panel: PanelId | null
   isDesktop: boolean
   newRecipeOpen: boolean
+  editingRecipeId: string | null
   selectedRecipeId: string | null
   selectRecipe: (id: string | null) => void
   openRecipeDetails: (id: string) => void
@@ -13,6 +14,7 @@ export type WorkspaceContextValue = {
   togglePanel: (panel: PanelId) => void
   closePanel: () => void
   openNewRecipe: () => void
+  openEditRecipe: (id: string) => void
   setNewRecipeOpen: (open: boolean) => void
 }
 

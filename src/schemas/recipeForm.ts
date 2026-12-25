@@ -79,6 +79,18 @@ export const recipeFormSchema = z.object({
     }),
 })
 
+export const createRecipeFormSchema = (takenTitles: string[]) =>
+  recipeFormSchema.superRefine((values, ctx) => {
+    const title = values.title.trim().toLowerCase()
+    if (title && takenTitles.some((taken) => taken.trim().toLowerCase() === title)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['title'],
+        message: 'A recipe with this title already exists',
+      })
+    }
+  })
+
 export type RecipeFormValues = z.infer<typeof recipeFormSchema>
 
 export const EMPTY_INGREDIENT: RecipeFormValues['ingredients'][number] = {
@@ -101,9 +113,25 @@ export const DEFAULT_RECIPE_FORM: RecipeFormValues = {
 
 const toNumber = (value: string) => Number(value.replace(',', '.'))
 
-export const toRecipe = (values: RecipeFormValues): Recipe =>
+export const toFormValues = (recipe: Recipe): RecipeFormValues => ({
+  title: recipe.title,
+  description: recipe.description ?? '',
+  cookingTimeMinutes: recipe.cookingTimeMinutes === null ? '' : String(recipe.cookingTimeMinutes),
+  difficulty: recipe.difficulty,
+  servings: String(recipe.servings),
+  mealTypes: recipe.mealTypes,
+  diet: recipe.diet,
+  ingredients: recipe.ingredients.map((ingredient) => ({
+    name: ingredient.name,
+    quantity: ingredient.quantity === null ? '' : String(ingredient.quantity),
+    unit: ingredient.unit ?? '',
+    category: ingredient.category,
+  })),
+})
+
+export const toRecipe = (values: RecipeFormValues, id = `custom-${crypto.randomUUID()}`): Recipe =>
   recipeSchema.parse({
-    id: `custom-${crypto.randomUUID()}`,
+    id,
     title: values.title.trim(),
     description: values.description.trim() || null,
     mealTypes: values.mealTypes,

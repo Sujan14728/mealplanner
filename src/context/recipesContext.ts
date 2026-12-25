@@ -5,6 +5,8 @@ import type { Recipe } from '@/schemas/recipe'
 
 export type RecipesContextValue = ReturnType<typeof useRecipes> & {
   addRecipe: (recipe: Recipe) => void
+  updateRecipe: (recipe: Recipe) => void
+  deleteRecipe: (id: string) => void
 }
 
 export const RecipesContext = createContext<RecipesContextValue | null>(null)

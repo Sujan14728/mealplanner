@@ -21,6 +21,7 @@ export type PlanContextValue = {
   placeRecipe: (recipeId: string, slot?: SlotKey) => void
   moveRecipe: (from: SlotKey, to: SlotKey) => void
   removeRecipe: (slot: SlotKey) => void
+  purgeRecipe: (recipeId: string) => void
   movingFrom: SlotKey | null
   startMove: (slot: SlotKey) => void
   cancelMove: () => void

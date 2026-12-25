@@ -8,6 +8,7 @@ export const WorkspaceProvider = ({ children }: { children: ReactNode }) => {
   const [panel, setPanelState] = useState<PanelId | null>(null)
   const [newRecipeOpen, setNewRecipeOpenState] = useState(false)
   const [selectedRecipeId, setSelectedRecipeId] = useState<string | null>(null)
+  const [editingRecipeId, setEditingRecipeId] = useState<string | null>(null)
   const isDesktop = useMediaQuery('(min-width: 1024px)')
   const openerRef = useRef<HTMLElement | null>(null)
 
@@ -52,6 +53,14 @@ export const WorkspaceProvider = ({ children }: { children: ReactNode }) => {
   const openNewRecipe = () => {
     rememberOpener()
     if (!isDesktop) showPanel(null)
+    setEditingRecipeId(null)
+    setNewRecipeOpenState(true)
+  }
+
+  const openEditRecipe = (id: string) => {
+    rememberOpener()
+    if (!isDesktop) showPanel(null)
+    setEditingRecipeId(id)
     setNewRecipeOpenState(true)
   }
 
@@ -66,6 +75,7 @@ export const WorkspaceProvider = ({ children }: { children: ReactNode }) => {
         panel,
         isDesktop,
         newRecipeOpen,
+        editingRecipeId,
         selectedRecipeId,
         selectRecipe: setSelectedRecipeId,
         openRecipeDetails,
@@ -73,6 +83,7 @@ export const WorkspaceProvider = ({ children }: { children: ReactNode }) => {
         togglePanel,
         closePanel,
         openNewRecipe,
+        openEditRecipe,
         setNewRecipeOpen,
       }}
     >

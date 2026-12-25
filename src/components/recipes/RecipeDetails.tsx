@@ -1,10 +1,15 @@
-import { ChevronLeft } from 'lucide-react'
+import { useState } from 'react'
+import { ChevronLeft, Pencil, Trash2 } from 'lucide-react'
+import { toast } from 'sonner'
 
+import { DeleteRecipeDialog } from '@/components/recipes/DeleteRecipeDialog'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
 import { usePlan } from '@/hooks/usePlan'
+import { useRecipesContext } from '@/hooks/useRecipesContext'
+import { useWorkspace } from '@/hooks/useWorkspace'
 import { capitalize, formatMinutes, formatQuantity } from '@/lib/format'
 import { MEAL_STYLES } from '@/lib/mealStyles'
 import { cn } from '@/lib/utils'
@@ -17,16 +22,45 @@ type RecipeDetailsProps = {
 }
 
 export const RecipeDetails = ({ recipe, onBack }: RecipeDetailsProps) => {
-  const { plan, slots, weekLabel } = usePlan()
+  const { plan, slots, weekLabel, purgeRecipe } = usePlan()
+  const { deleteRecipe } = useRecipesContext()
+  const { openEditRecipe, selectRecipe } = useWorkspace()
+  const [confirmingDelete, setConfirmingDelete] = useState(false)
   const plannedSlots = slots.filter((slot) => plan[slot.key] === recipe.id)
+  const isCustom = recipe.id.startsWith('custom-')
+  const plannedTotal = Object.values(plan).filter((id) => id === recipe.id).length
+
+  const confirmDelete = () => {
+    purgeRecipe(recipe.id)
+    deleteRecipe(recipe.id)
+    selectRecipe(null)
+    toast.success(`Deleted “${recipe.title}”`)
+    requestAnimationFrame(() => document.getElementById('recipe-search')?.focus())
+  }
 
   return (
     <>
-      <div className="border-b p-2">
+      <div className="flex items-center justify-between gap-2 border-b p-2">
         <Button variant="ghost" className="h-10 px-2" onClick={onBack}>
           <ChevronLeft />
           All recipes
         </Button>
+        {isCustom && (
+          <div className="flex gap-1">
+            <Button variant="ghost" className="h-10 px-3" onClick={() => openEditRecipe(recipe.id)}>
+              <Pencil />
+              Edit
+            </Button>
+            <Button
+              variant="ghost"
+              className="text-destructive hover:text-destructive h-10 px-3"
+              onClick={() => setConfirmingDelete(true)}
+            >
+              <Trash2 />
+              Delete
+            </Button>
+          </div>
+        )}
       </div>
 
       <ScrollArea className="min-h-0 flex-1">
@@ -101,7 +135,7 @@ export const RecipeDetails = ({ recipe, onBack }: RecipeDetailsProps) => {
             <div className="mb-2 flex items-baseline justify-between">
               <h4 className="text-lg font-semibold">Ingredients</h4>
               <span className="text-muted-foreground text-sm">
-                {recipe.ingredients.length} items
+                {recipe.ingredients.length} {recipe.ingredients.length === 1 ? 'item' : 'items'}
               </span>
             </div>
             <ul>
@@ -120,6 +154,14 @@ export const RecipeDetails = ({ recipe, onBack }: RecipeDetailsProps) => {
           </section>
         </div>
       </ScrollArea>
+
+      <DeleteRecipeDialog
+        title={recipe.title}
+        plannedCount={plannedTotal}
+        open={confirmingDelete}
+        onOpenChange={setConfirmingDelete}
+        onConfirm={confirmDelete}
+      />
     </>
   )
 }

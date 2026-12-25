@@ -118,6 +118,7 @@ export const RecipesPanel = () => {
             <Input
               type="search"
               placeholder="Search recipes"
+              id="recipe-search"
               aria-label="Search recipes"
               className="h-10 pl-9"
               value={query.search}

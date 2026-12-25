@@ -56,11 +56,27 @@ export type HistoryEntry = { plan: PlanState; label: string }
 
 export type PlanHistory = { present: PlanState; past: HistoryEntry[] }
 
-export type HistoryAction = { type: 'apply'; action: PlanAction; label: string } | { type: 'undo' }
+export type HistoryAction =
+  | { type: 'apply'; action: PlanAction; label: string }
+  | { type: 'undo' }
+  | { type: 'purge'; recipeId: string }
 
 export const INITIAL_HISTORY: PlanHistory = { present: {}, past: [] }
 
+const withoutRecipe = (plan: PlanState, recipeId: string) =>
+  Object.fromEntries(Object.entries(plan).filter(([, id]) => id !== recipeId)) as PlanState
+
 export const historyReducer = (history: PlanHistory, action: HistoryAction): PlanHistory => {
+  if (action.type === 'purge') {
+    return {
+      present: withoutRecipe(history.present, action.recipeId),
+      past: history.past.map((entry) => ({
+        ...entry,
+        plan: withoutRecipe(entry.plan, action.recipeId),
+      })),
+    }
+  }
+
   if (action.type === 'undo') {
     const last = history.past.at(-1)
     if (!last) return history
