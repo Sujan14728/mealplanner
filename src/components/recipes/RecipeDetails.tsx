@@ -10,6 +10,7 @@ import { Separator } from '@/components/ui/separator'
 import { usePlan } from '@/hooks/usePlan'
 import { useRecipesContext } from '@/hooks/useRecipesContext'
 import { useWorkspace } from '@/hooks/useWorkspace'
+import { isCustomRecipe } from '@/lib/customRecipe'
 import { capitalize, formatMinutes, formatQuantity } from '@/lib/format'
 import { MEAL_STYLES } from '@/lib/mealStyles'
 import { cn } from '@/lib/utils'
@@ -27,7 +28,7 @@ export const RecipeDetails = ({ recipe, onBack }: RecipeDetailsProps) => {
   const { openEditRecipe, selectRecipe } = useWorkspace()
   const [confirmingDelete, setConfirmingDelete] = useState(false)
   const plannedSlots = slots.filter((slot) => plan[slot.key] === recipe.id)
-  const isCustom = recipe.id.startsWith('custom-')
+  const isCustom = isCustomRecipe(recipe)
   const plannedTotal = Object.values(plan).filter((id) => id === recipe.id).length
 
   const confirmDelete = () => {
@@ -69,7 +70,7 @@ export const RecipeDetails = ({ recipe, onBack }: RecipeDetailsProps) => {
             <h3 className="text-2xl leading-tight font-semibold tracking-tight">{recipe.title}</h3>
             {recipe.description && <p className="text-muted-foreground">{recipe.description}</p>}
             <div className="flex flex-wrap gap-1.5">
-              {recipe.id.startsWith('custom-') && <Badge>Yours</Badge>}
+              {isCustom && <Badge>Yours</Badge>}
               {recipe.diet.map((tag) => (
                 <Badge key={tag} variant="secondary">
                   {capitalize(tag)}

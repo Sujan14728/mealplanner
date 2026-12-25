@@ -24,16 +24,13 @@ export const RecipesProvider = ({ children }: { children: ReactNode }) => {
   const deleteRecipe = (id: string) =>
     setCustom((current) => current.filter((item) => item.id !== id))
 
-  const value: RecipesContextValue =
-    loaded.status === 'success'
-      ? {
-          ...loaded,
-          recipes: [...loaded.recipes, ...custom],
-          addRecipe,
-          updateRecipe,
-          deleteRecipe,
-        }
-      : { ...loaded, addRecipe, updateRecipe, deleteRecipe }
+  const value: RecipesContextValue = {
+    ...loaded,
+    recipes: [...(loaded.status === 'success' ? loaded.recipes : []), ...custom],
+    addRecipe,
+    updateRecipe,
+    deleteRecipe,
+  }
 
   return <RecipesContext value={value}>{children}</RecipesContext>
 }

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import { Toggle } from '@/components/ui/toggle'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { capitalize } from '@/lib/format'
 import type { FilterValues, TimeLimit } from '@/lib/recipeQuery'
@@ -69,6 +70,16 @@ export const RecipeFilters = ({ values, onChange }: RecipeFiltersProps) => {
           <ToggleGroupItem value="20">Under 20 min</ToggleGroupItem>
           <ToggleGroupItem value="40">Under 40 min</ToggleGroupItem>
         </ToggleGroup>
+      </FilterRow>
+
+      <FilterRow label="Show">
+        <Toggle
+          variant="outline"
+          pressed={values.mine}
+          onPressedChange={(mine) => onChange({ mine })}
+        >
+          My recipes
+        </Toggle>
       </FilterRow>
     </div>
   )

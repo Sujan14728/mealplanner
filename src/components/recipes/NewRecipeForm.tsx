@@ -50,12 +50,10 @@ export const NewRecipeForm = ({ onClose, recipe }: NewRecipeFormProps) => {
   const { addRecipe, updateRecipe } = recipesState
   const { setPanel, openRecipeDetails } = useWorkspace()
 
+  const { recipes } = recipesState
   const takenTitles = useMemo(
-    () =>
-      recipesState.status === 'success'
-        ? recipesState.recipes.filter((item) => item.id !== recipe?.id).map((item) => item.title)
-        : [],
-    [recipesState, recipe?.id],
+    () => recipes.filter((item) => item.id !== recipe?.id).map((item) => item.title),
+    [recipes, recipe?.id],
   )
   const schema = useMemo(() => createRecipeFormSchema(takenTitles), [takenTitles])
 

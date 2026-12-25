@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CircleAlert, Plus, Search, SearchX } from 'lucide-react'
+import { BookPlus, CircleAlert, Plus, Search, SearchX } from 'lucide-react'
 
 import { RecipeCard } from '@/components/recipes/RecipeCard'
 import { RecipeDetails } from '@/components/recipes/RecipeDetails'
@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/select'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { useRecipesContext } from '@/hooks/useRecipesContext'
+import { isCustomRecipe } from '@/lib/customRecipe'
 import { useWorkspace } from '@/hooks/useWorkspace'
 import {
   DEFAULT_QUERY,
@@ -37,7 +38,7 @@ export const RecipesPanel = () => {
 
   const clearFilters = () => setQuery((current) => ({ ...DEFAULT_QUERY, sort: current.sort }))
 
-  const allRecipes = recipesState.status === 'success' ? recipesState.recipes : []
+  const allRecipes = recipesState.recipes
   const selected = allRecipes.find((recipe) => recipe.id === selectedId)
 
   if (selected) {
@@ -47,64 +48,89 @@ export const RecipesPanel = () => {
   const results = queryRecipes(allRecipes, query)
   const filtersActive = hasActiveFilters(query)
 
+  const hasCustom = allRecipes.some(isCustomRecipe)
+
   const renderList = () => {
     if (recipesState.status === 'loading') return <RecipeListSkeleton />
 
-    if (recipesState.status === 'error') {
-      return (
+    const loadError =
+      recipesState.status === 'error' ? (
         <Alert variant="destructive">
           <CircleAlert />
           <AlertTitle>Recipes could not be loaded</AlertTitle>
           <AlertDescription>
-            <p>{recipesState.message}</p>
+            <p>
+              {recipesState.message}
+              {allRecipes.length > 0 && ' Showing your own recipes only.'}
+            </p>
             <Button variant="outline" size="sm" className="mt-2" onClick={recipesState.retry}>
               Try again
             </Button>
           </AlertDescription>
         </Alert>
-      )
-    }
+      ) : null
 
     if (allRecipes.length === 0) {
       return (
-        <Empty className="border">
-          <EmptyHeader>
-            <EmptyTitle>No recipes yet</EmptyTitle>
-            <EmptyDescription>Add your first recipe with the New recipe button.</EmptyDescription>
-          </EmptyHeader>
-        </Empty>
+        loadError ?? (
+          <Empty className="border">
+            <EmptyHeader>
+              <EmptyTitle>No recipes yet</EmptyTitle>
+              <EmptyDescription>Add your first recipe with the New recipe button.</EmptyDescription>
+            </EmptyHeader>
+          </Empty>
+        )
       )
     }
 
     if (results.length === 0) {
+      const noOwnRecipes = query.mine && !hasCustom
       return (
-        <Empty className="border">
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <SearchX />
-            </EmptyMedia>
-            <EmptyTitle>No recipes match</EmptyTitle>
-            <EmptyDescription>Try a different search or remove some filters.</EmptyDescription>
-          </EmptyHeader>
-          <Button variant="outline" onClick={clearFilters}>
-            Clear filters
-          </Button>
-        </Empty>
+        <div className="space-y-4">
+          {loadError}
+          <Empty className="border">
+            <EmptyHeader>
+              <EmptyMedia variant="icon">{noOwnRecipes ? <BookPlus /> : <SearchX />}</EmptyMedia>
+              <EmptyTitle>
+                {noOwnRecipes ? 'No recipes of your own yet' : 'No recipes match'}
+              </EmptyTitle>
+              <EmptyDescription>
+                {noOwnRecipes
+                  ? 'Recipes you add will show up here.'
+                  : 'Try a different search or remove some filters.'}
+              </EmptyDescription>
+            </EmptyHeader>
+            {noOwnRecipes ? (
+              <Button onClick={onNewRecipe}>
+                <Plus />
+                New recipe
+              </Button>
+            ) : (
+              <Button variant="outline" onClick={clearFilters}>
+                Clear filters
+              </Button>
+            )}
+          </Empty>
+        </div>
       )
     }
 
     return (
-      <ul className="space-y-3">
-        {results.map((recipe) => (
-          <li key={recipe.id}>
-            <RecipeCard recipe={recipe} onSelect={() => selectRecipe(recipe.id)} />
-          </li>
-        ))}
-      </ul>
+      <div className="space-y-4">
+        {loadError}
+        <ul className="space-y-3">
+          {results.map((recipe) => (
+            <li key={recipe.id}>
+              <RecipeCard recipe={recipe} onSelect={() => selectRecipe(recipe.id)} />
+            </li>
+          ))}
+        </ul>
+      </div>
     )
   }
 
-  const isReady = recipesState.status === 'success'
+  const isReady =
+    recipesState.status === 'success' || (recipesState.status === 'error' && allRecipes.length > 0)
 
   return (
     <>

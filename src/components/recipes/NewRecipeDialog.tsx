@@ -15,10 +15,7 @@ export const NewRecipeDialog = () => {
     isDesktop,
   } = useWorkspace()
   const recipesState = useRecipesContext()
-  const editing =
-    recipesState.status === 'success'
-      ? recipesState.recipes.find((recipe) => recipe.id === editingRecipeId)
-      : undefined
+  const editing = recipesState.recipes.find((recipe) => recipe.id === editingRecipeId)
   const title = editing ? 'Edit recipe' : 'New recipe'
   const form = (
     <NewRecipeForm

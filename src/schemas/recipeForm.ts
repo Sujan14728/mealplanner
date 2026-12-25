@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+import { CUSTOM_ID_PREFIX } from '@/lib/customRecipe'
 import {
   difficultySchema,
   dietSchema,
@@ -129,7 +130,10 @@ export const toFormValues = (recipe: Recipe): RecipeFormValues => ({
   })),
 })
 
-export const toRecipe = (values: RecipeFormValues, id = `custom-${crypto.randomUUID()}`): Recipe =>
+export const toRecipe = (
+  values: RecipeFormValues,
+  id = `${CUSTOM_ID_PREFIX}${crypto.randomUUID()}`,
+): Recipe =>
   recipeSchema.parse({
     id,
     title: values.title.trim(),

@@ -12,6 +12,7 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { useWorkspace } from '@/hooks/useWorkspace'
+import { isCustomRecipe } from '@/lib/customRecipe'
 import { dragRecipeId, type DragData } from '@/lib/dnd'
 import { cn } from '@/lib/utils'
 import { useAddToPlan } from '@/hooks/useAddToPlan'
@@ -73,7 +74,7 @@ export const RecipeCard = ({ recipe, onSelect }: RecipeCardProps) => {
         </div>
 
         <div className="flex flex-wrap gap-1.5">
-          {recipe.id.startsWith('custom-') && <Badge>Yours</Badge>}
+          {isCustomRecipe(recipe) && <Badge>Yours</Badge>}
           {recipe.diet.map((tag) => (
             <Badge key={tag} variant="secondary">
               {capitalize(tag)}

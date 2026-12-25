@@ -1,3 +1,4 @@
+import { isCustomRecipe } from '@/lib/customRecipe'
 import type { Diet, Difficulty, MealType, Recipe } from '@/schemas/recipe'
 
 export type TimeLimit = 'any' | '20' | '40'
@@ -8,6 +9,7 @@ export type RecipeQuery = {
   meal: MealType | null
   diets: Diet[]
   time: TimeLimit
+  mine: boolean
   sort: SortKey
 }
 
@@ -16,6 +18,7 @@ export const DEFAULT_QUERY: RecipeQuery = {
   meal: null,
   diets: [],
   time: 'any',
+  mine: false,
   sort: 'name',
 }
 
@@ -25,7 +28,8 @@ export const hasActiveFilters = (query: RecipeQuery) =>
   query.search.trim() !== '' ||
   query.meal !== null ||
   query.diets.length > 0 ||
-  query.time !== 'any'
+  query.time !== 'any' ||
+  query.mine
 
 const matchesSearch = (recipe: Recipe, search: string) => {
   const text = search.trim().toLowerCase()
@@ -67,17 +71,22 @@ export const queryRecipes = (recipes: Recipe[], query: RecipeQuery) =>
         matchesSearch(recipe, query.search) &&
         (query.meal === null || recipe.mealTypes.includes(query.meal)) &&
         query.diets.every((diet) => recipe.diet.includes(diet)) &&
-        matchesTime(recipe, query.time),
+        matchesTime(recipe, query.time) &&
+        (!query.mine || isCustomRecipe(recipe)),
     )
     .sort(compareRecipes(query.sort))
 
-export type FilterValues = Pick<RecipeQuery, 'meal' | 'diets' | 'time'>
+export type FilterValues = Pick<RecipeQuery, 'meal' | 'diets' | 'time' | 'mine'>
 
 export const pickFilters = (query: RecipeQuery): FilterValues => ({
   meal: query.meal,
   diets: query.diets,
   time: query.time,
+  mine: query.mine,
 })
 
 export const countActiveFilters = (values: FilterValues) =>
-  (values.meal ? 1 : 0) + values.diets.length + (values.time !== 'any' ? 1 : 0)
+  (values.meal ? 1 : 0) +
+  values.diets.length +
+  (values.time !== 'any' ? 1 : 0) +
+  (values.mine ? 1 : 0)

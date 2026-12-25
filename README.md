@@ -18,7 +18,7 @@ Add `?fail=1` to the URL to see the error state of the recipe loader.
 
 ## What it does
 
-- **Recipes:** loaded like an API call (short delay, `fetch`, validation). Search by name or ingredient. Filters (meal, diet, cooking time) sit behind a filter button next to the search and apply when you press Apply. Sort by name, time or difficulty from the list header.
+- **Recipes:** loaded like an API call (short delay, `fetch`, validation). Search by name or ingredient. Filters (meal, diet, cooking time, and a "My recipes" toggle that shows only the recipes you added) sit behind a filter button next to the search and apply when you press Apply. Sort by name, time or difficulty from the list header.
 - **Weekly plan:** 7 days by 3 meals. Add, replace, move (swap if the slot is taken) and remove.
 - **Drag and drop or not:** every drag has an alternative. Drag a recipe card or a planned meal with the mouse or by touch; use the keyboard (Space, arrow keys, Space); or use the Add button and the ⋯ menu on each planned meal.
 - **Recipe details from the plan:** click or tap a planned meal (or choose View details in its ⋯ menu) to see its ingredients in the recipes panel. Dragging still works because a drag only starts after the pointer moves. The details also list where that recipe appears in the week you are viewing.
