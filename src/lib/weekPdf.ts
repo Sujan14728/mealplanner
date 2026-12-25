@@ -29,7 +29,7 @@ const MEAL_COLORS: Record<MealType, { fill: string; border: string; text: string
 }
 
 const fitTitle = (doc: jsPDF, title: string, width: number, maxHeight: number) => {
-  let size = 10.5
+  let size = 11
   let lines: string[] = []
   for (; size >= 6.5; size -= 0.5) {
     doc.setFont('helvetica', 'bold')
@@ -40,8 +40,18 @@ const fitTitle = (doc: jsPDF, title: string, width: number, maxHeight: number) =
   return { lines, size }
 }
 
-const PILL_FONT = 6.6
-const PILL_HEIGHT = 3.7
+const fitDetails = (doc: jsPDF, text: string, width: number) => {
+  let size = 8.2
+  doc.setFont('helvetica', 'normal')
+  for (; size > 6.5; size -= 0.2) {
+    doc.setFontSize(size)
+    if (doc.getTextWidth(text) <= width) break
+  }
+  return size
+}
+
+const PILL_FONT = 6.9
+const PILL_HEIGHT = 4
 const PILL_PAD = 1.5
 
 const layoutPills = (doc: jsPDF, labels: string[], maxWidth: number) => {
@@ -119,24 +129,27 @@ const drawCell = (doc: jsPDF, recipe: Recipe | undefined, meal: MealType, box: B
   const innerWidth = w - pad * 2
 
   const details = `${formatMinutes(recipe.cookingTimeMinutes)} · ${formatServings(recipe.servings)}`
+  const detailsSize = fitDetails(doc, details, innerWidth)
+  const detailsHeight = detailsSize * PT * LINE
   const pills = layoutPills(doc, recipe.diet.map(capitalize), innerWidth)
-  const detailsHeight = 8 * PT * LINE
   const pillsHeight = pills.rows * (PILL_HEIGHT + 1) - (pills.rows > 0 ? 1 : 0)
-  const metaHeight = detailsHeight + (pills.rows > 0 ? 1.4 + pillsHeight : 0)
+  const gap = 1.8
+  const metaHeight = gap + detailsHeight + (pills.rows > 0 ? gap + pillsHeight : 0)
 
-  const title = fitTitle(doc, recipe.title, innerWidth, h - pad * 2 - metaHeight - 1.5)
+  const title = fitTitle(doc, recipe.title, innerWidth, h - pad * 2 - metaHeight)
+  const titleHeight = title.lines.length * title.size * PT * LINE
   doc.setTextColor(INK)
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(title.size)
   doc.text(title.lines, x + pad, y + pad, { baseline: 'top' })
 
-  const metaTop = y + h - pad - metaHeight
+  const detailsTop = y + pad + titleHeight + gap
   doc.setFont('helvetica', 'normal')
-  doc.setFontSize(7.8)
+  doc.setFontSize(detailsSize)
   doc.setTextColor(MUTED)
-  doc.text(details, x + pad, metaTop, { baseline: 'top' })
+  doc.text(details, x + pad, detailsTop, { baseline: 'top' })
 
-  const pillsTop = metaTop + detailsHeight + 1.4
+  const pillsTop = detailsTop + detailsHeight + gap
   doc.setFontSize(PILL_FONT)
   pills.items.forEach((pill) => {
     const px = x + pad + pill.x
@@ -146,7 +159,7 @@ const drawCell = (doc: jsPDF, recipe: Recipe | undefined, meal: MealType, box: B
     doc.setLineWidth(0.2)
     doc.roundedRect(px, py, pill.width, PILL_HEIGHT, PILL_HEIGHT / 2, PILL_HEIGHT / 2, 'FD')
     doc.setTextColor(colors.text)
-    doc.text(pill.label, px + PILL_PAD, py + PILL_HEIGHT / 2 + 0.9)
+    doc.text(pill.label, px + PILL_PAD, py + PILL_HEIGHT / 2 + 0.95)
   })
 }
 
